@@ -1,0 +1,9 @@
+#!name=微博保存菜单测试
+#!desc=测试分享菜单能否加保存所有原图
+#!category=Echo
+
+[Script]
+echo_weibo_save_test = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/(statuses\/(container_detail|container_timeline|container_timeline_hot|container_timeline_unread|friends\/timeline|unread_friends_timeline)|groups\/timeline|cardlist|searchall|page|flowpage), script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_save_test.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% api.weibo.cn, api.weibo.com, mapi.weibo.cn, mapi.weibo.com
