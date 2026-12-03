@@ -1,7 +1,6 @@
 #!name=微博增强助手
 #!desc=全面自定义你的微博
-#!author=@ddgksf2013
-#!category=AdBlock
+#!category=Echo
 
 [Script]
 weibo_json=type=http-response,pattern=^https://api\.weibo\.cn/__qx_weibo_settings__/(?:api/config)?(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js?v=0.1.61-original-module-20261203,script-update-interval=0
