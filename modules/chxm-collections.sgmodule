@@ -1,7 +1,7 @@
 #!name=App解锁合集
 #!desc=App 解锁合集，Echo Collections.conf 转 Surge，2026-04-26
 #!author=@ddm1023
-#!category=Unlock
+#!category=Echo
 
 [Script]
 Reheji=type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/?(.*?)*$),requires-body=true,script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/Reheji.js,script-update-interval=0
