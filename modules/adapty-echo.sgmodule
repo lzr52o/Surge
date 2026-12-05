@@ -1,0 +1,9 @@
+#!name=adapty合集
+#!desc=Adapty-合集
+#!category=Echo
+
+[Script]
+Adapty=type=http-response,pattern=^https:\/\/api(-cn)?\.adapty(tech(-alt)?)?\.(io|com)\/api\/v\d\/sdk\/(analytics\/profiles|attribution\/asa|purchase\/app-store|in-apps\/(apple\/receipt\/validate|purchase-containers)),requires-body=true,script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/adapty.js,script-update-interval=0
+
+[MITM]
+hostname = %APPEND% api*.adapty*.io, api*.adaptytech*.com
