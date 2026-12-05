@@ -1,0 +1,9 @@
+#!name=微信公众号去广告
+#!desc=微信公众号文章去广告
+#!category=Echo
+
+[Script]
+wechat_article_ads=type=http-response,pattern=^https://mp\.weixin\.qq\.com/mp/(getappmsgad|getappmsgext|cps_product_info|masonryfeed|relatedarticle),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/wechat-article-ads.js,script-update-interval=0
+
+[MITM]
+hostname = %APPEND% mp.weixin.qq.com
