@@ -1,5 +1,5 @@
 // iios.club 签到（纯 JS 复刻站点 WASM e()，无 Node crypto / WebCrypto 依赖）
-// 参数：TOKEN（localStorage token，不含 "Basic " 前缀）、CF_CLEARANCE（cf_clearance cookie 值）
+// 凭证：优先读 Surge 本地抓取保存的 TOKEN / CF_CLEARANCE / UA；模块参数仅作备用
 (function () {
   'use strict';
   var UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1';
@@ -671,12 +671,57 @@
     };
   }
 
+  var STORE_TOKEN = 'iios.club.token';
+  var STORE_CF = 'iios.club.cf_clearance';
+  var STORE_UA = 'iios.club.user_agent';
+
+  function headerValue(headers, name) {
+    if (!headers) return '';
+    var lower = name.toLowerCase();
+    for (var k in headers) {
+      if (k.toLowerCase() === lower) return headers[k] || '';
+    }
+    return '';
+  }
+
+  function capture() {
+    var headers = (typeof $request !== 'undefined' && $request.headers) || {};
+    var auth = headerValue(headers, 'Authorization');
+    var cookie = headerValue(headers, 'Cookie');
+    var ua = headerValue(headers, 'User-Agent');
+    var token = auth.replace(/^Basic\s+/i, '');
+    var m = cookie.match(/(?:^|;\s*)cf_clearance=([^;]+)/);
+    var cf = m ? m[1] : '';
+    var changed = false;
+    if (token && $persistentStore.read(STORE_TOKEN) !== token) {
+      $persistentStore.write(token, STORE_TOKEN);
+      changed = true;
+    }
+    if (cf && $persistentStore.read(STORE_CF) !== cf) {
+      $persistentStore.write(cf, STORE_CF);
+      changed = true;
+    }
+    if (ua && $persistentStore.read(STORE_UA) !== ua) {
+      $persistentStore.write(ua, STORE_UA);
+      changed = true;
+    }
+    if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
+      $notification.post('苹果软件站', '', '凭证已更新');
+    }
+    $done({});
+  }
+
+  function usableArg(v) {
+    return v && v !== '请填写' ? v : '';
+  }
+
   function main() {
     var args = parseArgument(typeof $argument !== 'undefined' ? $argument : '');
-    var token = args.TOKEN || '';
-    var cf = args.CF_CLEARANCE || '';
+    var token = usableArg(args.TOKEN) || $persistentStore.read(STORE_TOKEN) || '';
+    var cf = usableArg(args.CF_CLEARANCE) || $persistentStore.read(STORE_CF) || '';
+    var ua = $persistentStore.read(STORE_UA) || UA;
     if (!token) {
-      $notification.post('iios.club签到', '未填写 TOKEN', '在模块参数里填写 TOKEN 和 CF_CLEARANCE');
+      $notification.post('苹果软件站', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
       $done();
       return;
     }
@@ -687,14 +732,14 @@
     var R2 = random12();
     var res = eCompute({
       method: METHOD, url: URL_PATH, baseURL: BASE_URL, data: DATA,
-      auth: auth, ua: UA, host: HOST, headerTs: headerTs, now: now, R1: R1, R2: R2
+      auth: auth, ua: ua, host: HOST, headerTs: headerTs, now: now, R1: R1, R2: R2
     });
     var headers = {
       'Authorization': auth,
       'X-Timestamp': String(headerTs),
       'X-Signature': res.s,
       'Content-Type': 'text/plain',
-      'User-Agent': UA,
+      'User-Agent': ua,
       'Accept': 'application/json, text/plain, */*',
       'Origin': 'https://www.iios.club',
       'Referer': 'https://www.iios.club/'
@@ -702,16 +747,18 @@
     if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
     $httpClient.post({ url: FULL_URL, headers: headers, body: res.d }, function (error, response, data) {
       if (error) {
-        $notification.post('iios.club签到', '请求失败', String(error));
+        $notification.post('苹果软件站', '请求失败', String(error));
       } else {
         var status = response ? response.status : 0;
-        $notification.post('iios.club签到', '状态码 ' + status, status >= 200 && status < 300 ? '签到请求已完成' : '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
+        $notification.post('苹果软件站', '状态码 ' + status, status >= 200 && status < 300 ? '签到请求已完成' : '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
       }
       $done();
     });
   }
 
-  if (typeof $httpClient !== 'undefined' && typeof $done !== 'undefined') {
+  if (typeof $request !== 'undefined' && typeof $done !== 'undefined') {
+    capture();
+  } else if (typeof $httpClient !== 'undefined' && typeof $done !== 'undefined') {
     main();
   }
 })();
