@@ -752,7 +752,7 @@
       } else {
         var status = response ? response.status : 0;
         var detail = status >= 200 && status < 300 ? '签到成功' : (status === 412 ? '今天已签到' : '签到失败');
-        $notification.post('苹果软件站', '状态码 ' + status, detail);
+        console.log('📣 系统通知:\n苹果软件站签到\n\n' + detail); $notification.post('苹果软件站', detail, '');
       }
       $done();
     });
