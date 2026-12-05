@@ -1,5 +1,5 @@
-#!name=iios.club签到
-#!desc=签到赚积分兑换APP
+#!name=苹果软件站
+#!desc=Echo 签到脚本
 #!category=Echo
 #!arguments=TOKEN:请填写,CF_CLEARANCE:请填写
 #!arguments-desc=TOKEN: 网站 localStorage 里的 token（不要带 Basic 前缀）；CF_CLEARANCE: cf_clearance cookie 的值（过 Cloudflare 验证后从浏览器 Cookie 里取，过期需更新）
