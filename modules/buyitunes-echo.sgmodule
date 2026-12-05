@@ -1,0 +1,9 @@
+#!name=iTunes 会员解锁
+#!desc=iTunes多合一脚本
+#!category=Echo
+
+[Script]
+BuyiTunes=type=http-response,pattern=^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$,requires-body=true,script-path=https://www.ddgksf2013.top/scripts/buyitunes.vip.js,script-update-interval=0
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com
