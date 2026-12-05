@@ -751,7 +751,7 @@
         $notification.post('苹果软件站', '请求失败', String(error));
       } else {
         var status = response ? response.status : 0;
-        var h = response.headers || {}; var detail = status >= 200 && status < 300 ? '签到请求已完成' : ('响应:' + String(data || '空').slice(0, 80) + ' server:' + (h.Server || h.server || '') + ' cf-ray:' + (h['CF-RAY'] || h['cf-ray'] || ''));
+        var detail = status >= 200 && status < 300 ? '签到成功' : (status === 412 ? '今天已签到' : '签到失败');
         $notification.post('苹果软件站', '状态码 ' + status, detail);
       }
       $done();
