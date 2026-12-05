@@ -1,0 +1,9 @@
+#!name=微信公众号去广告
+#!desc=微信公众号文章去广告
+#!category=Echo
+
+[Map Local]
+^https://mp\.weixin\.qq\.com/mp/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\? data-type=text data="{}" status-code=200
+
+[MITM]
+hostname = %APPEND% mp.weixin.qq.com
