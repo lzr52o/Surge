@@ -765,6 +765,8 @@
         var status = response ? response.status : 0;
         if (status >= 200 && status < 300) {
           $notification.post('iios 签到', '今日已签到', '执行结束 ' + end);
+        } else if (status === 412) {
+          $notification.post('iios 签到', '今天已签到', '执行结束 ' + end);
         } else {
           $notification.post('iios 签到', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE\n执行结束 ' + end);
         }

@@ -706,7 +706,7 @@
       changed = true;
     }
     if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
-      $notification.post('苹果软件站', '', '凭证已更新');
+      $notification.post('iios 签到', '', '凭证已更新');
     }
     $done({});
   }
@@ -715,13 +715,19 @@
     return v && v !== '请填写' ? v : '';
   }
 
+  function beijingTime(ts) {
+    var d = new Date(ts + 8 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds());
+  }
+
   function main() {
     var args = parseArgument(typeof $argument !== 'undefined' ? $argument : '');
     var token = usableArg(args.TOKEN) || $persistentStore.read(STORE_TOKEN) || '';
     var cf = usableArg(args.CF_CLEARANCE) || $persistentStore.read(STORE_CF) || '';
     var ua = $persistentStore.read(STORE_UA) || UA;
     if (!token) {
-      $notification.post('苹果软件站', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
+      $notification.post('iios 签到', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
       $done();
       return;
     }
@@ -747,12 +753,13 @@
     };
     if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
     $httpClient.post({ url: FULL_URL, headers: headers, body: res.d, timeout: 30, policy: 'DIRECT', 'auto-cookie': false, 'auto-redirect': false }, function (error, response, data) {
+      var end = beijingTime(Date.now());
       if (error) {
-        $notification.post('苹果软件站', '请求失败', String(error));
+        $notification.post('iios 签到', '请求失败', String(error) + '\n执行结束 ' + end);
       } else {
         var status = response ? response.status : 0;
         var detail = status >= 200 && status < 300 ? '签到成功' : (status === 412 ? '今天已签到' : '签到失败');
-        console.log('📣 系统通知:\n苹果软件站签到\n\n' + detail); $notification.post('苹果软件站', detail, '');
+        console.log('📣 系统通知:\niios 签到\n\n' + detail + '\n执行结束 ' + end); $notification.post('iios 签到', detail, '执行结束 ' + end);
       }
       $done();
     });
