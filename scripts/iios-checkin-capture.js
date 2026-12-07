@@ -706,7 +706,7 @@
       changed = true;
     }
     if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
-      $notification.post('苹果软件站', '', '凭证已更新');
+      $notification.post('iios 签到', '', '凭证已更新');
     }
     $done({});
   }
@@ -721,7 +721,7 @@
     var cf = usableArg(args.CF_CLEARANCE) || $persistentStore.read(STORE_CF) || '';
     var ua = $persistentStore.read(STORE_UA) || UA;
     if (!token) {
-      $notification.post('苹果软件站', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
+      $notification.post('iios 签到', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
       $done();
       return;
     }
@@ -747,10 +747,10 @@
     if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
     $httpClient.post({ url: FULL_URL, headers: headers, body: res.d }, function (error, response, data) {
       if (error) {
-        $notification.post('苹果软件站', '请求失败', String(error));
+        $notification.post('iios 签到', '请求失败', String(error));
       } else {
         var status = response ? response.status : 0;
-        $notification.post('苹果软件站', '状态码 ' + status, status >= 200 && status < 300 ? '签到请求已完成' : '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
+        $notification.post('iios 签到', '状态码 ' + status, status >= 200 && status < 300 ? '签到请求已完成' : '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
       }
       $done();
     });
