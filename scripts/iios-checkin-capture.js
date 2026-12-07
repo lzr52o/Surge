@@ -706,9 +706,15 @@
       changed = true;
     }
     if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
-      $notification.post('iios 签到', '', '凭证已更新');
+      $notification.post('iios 签到', '凭证已更新', 'TOKEN ' + mask($persistentStore.read(STORE_TOKEN) || '') + '\nCF ' + mask($persistentStore.read(STORE_CF) || ''));
     }
     $done({});
+  }
+
+  function mask(v) {
+    if (!v) return '未保存';
+    if (v.length <= 8) return v.slice(0, 2) + '****（共' + v.length + '位）';
+    return v.slice(0, 4) + '****' + v.slice(-4) + '（共' + v.length + '位）';
   }
 
   function usableArg(v) {
