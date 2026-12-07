@@ -1,7 +1,8 @@
 // 小红书 Feed 时间＋首页去广告（合并版，一个脚本同时生效）
 // 时间逻辑：meichiny/rednote-feed-time 原样保留
 // 首页去广告：fmz200/wool_scripts Scripts/xiaohongshu/xiaohongshu.js /v6/homefeed 段，判断条件原样保留
-// 顺序：先过滤广告，再给剩下的笔记加时间前缀
+// 2026-12-08 加：首页只留图文，视频笔记整个滤掉（note.type=video / video_info_v2 两个标记都认）
+// 顺序：先过滤广告和视频，再给剩下的笔记加时间前缀
 // 只处理首页 homefeed；开屏、搜索、关注页不在这个脚本里
 // 注意：旧的「小红书去广告」和旧的「小红书 Feed 时间」都要关掉，只开这一个，否则 Surge 一个请求只跑第一个脚本
 
@@ -33,6 +34,14 @@ function formatPrefix(d) {
 
 function hasPrefix(str) {
   return /^\(\d{2}-\d{2} \d{2}:\d{2}\) /.test(str) || /^\(\d{4}-\d{2}-\d{2}\) /.test(str);
+}
+
+function isVideoNote(item) {
+  if (item?.type === 'video') return true; // 视频笔记
+  if (item?.note?.type === 'video') return true;
+  if (item?.video_info_v2) return true; // 视频笔记带 video_info_v2，图文没有
+  if (item?.note?.video_info_v2) return true;
+  return false;
 }
 
 function isHomefeedAd(item) {
@@ -67,6 +76,7 @@ if (Array.isArray(obj?.data)) {
   const kept = [];
   for (const item of obj.data) {
     if (isHomefeedAd(item)) continue;
+    if (isVideoNote(item)) continue;
     if (item?.related_ques) {
       delete item.related_ques;
     }
