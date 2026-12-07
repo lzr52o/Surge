@@ -721,6 +721,12 @@
     return v && v !== '请填写' ? v : '';
   }
 
+  function beijingTime(ts) {
+    var d = new Date(ts + 8 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds());
+  }
+
   function main() {
     var args = parseArgument(typeof $argument !== 'undefined' ? $argument : '');
     var token = usableArg(args.TOKEN) || $persistentStore.read(STORE_TOKEN) || '';
@@ -752,11 +758,16 @@
     };
     if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
     $httpClient.post({ url: FULL_URL, headers: headers, body: res.d }, function (error, response, data) {
+      var end = beijingTime(Date.now());
       if (error) {
-        $notification.post('iios 签到', '请求失败', String(error));
+        $notification.post('iios 签到', '请求失败', String(error) + '\n执行结束 ' + end);
       } else {
         var status = response ? response.status : 0;
-        $notification.post('iios 签到', '状态码 ' + status, status >= 200 && status < 300 ? '签到请求已完成' : '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
+        if (status >= 200 && status < 300) {
+          $notification.post('iios 签到', '今日已签到', '执行结束 ' + end);
+        } else {
+          $notification.post('iios 签到', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE\n执行结束 ' + end);
+        }
       }
       $done();
     });
