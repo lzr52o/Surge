@@ -727,6 +727,30 @@
     return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds());
   }
 
+  var STORE_STREAK = 'iios.club.streak';
+  var STORE_STREAK_DATE = 'iios.club.streak_date';
+
+  function beijingDate(ts) {
+    var d = new Date(ts + 8 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+  }
+
+  function recordSuccessDay() {
+    var today = beijingDate(Date.now());
+    var last = $persistentStore.read(STORE_STREAK_DATE) || '';
+    var streak = parseInt($persistentStore.read(STORE_STREAK) || '0', 10);
+    if (isNaN(streak)) streak = 0;
+    if (last === today) return streak;
+    var y = new Date(Date.now() + 8 * 3600 * 1000 - 24 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    var yesterday = y.getUTCFullYear() + '-' + p(y.getUTCMonth() + 1) + '-' + p(y.getUTCDate());
+    streak = (last === yesterday) ? streak + 1 : 1;
+    $persistentStore.write(String(streak), STORE_STREAK);
+    $persistentStore.write(today, STORE_STREAK_DATE);
+    return streak;
+  }
+
   function main() {
     var args = parseArgument(typeof $argument !== 'undefined' ? $argument : '');
     var token = usableArg(args.TOKEN) || $persistentStore.read(STORE_TOKEN) || '';
@@ -764,9 +788,11 @@
       } else {
         var status = response ? response.status : 0;
         if (status >= 200 && status < 300) {
-          $notification.post('iios 签到', '今日已签到', '执行结束 ' + end);
+          var s1 = recordSuccessDay();
+          $notification.post('iios 签到', '今日已签到', '连续签到 ' + s1 + ' 天\n执行结束 ' + end);
         } else if (status === 412) {
-          $notification.post('iios 签到', '今天已签到', '执行结束 ' + end);
+          var s2 = recordSuccessDay();
+          $notification.post('iios 签到', '今天已签到', '连续签到 ' + s2 + ' 天\n执行结束 ' + end);
         } else {
           $notification.post('iios 签到', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE\n执行结束 ' + end);
         }
