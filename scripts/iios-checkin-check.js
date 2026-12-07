@@ -777,20 +777,23 @@
     };
     if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
     $httpClient.post({ url: FULL_URL, headers: headers, body: res.d, timeout: 30, policy: 'DIRECT', 'auto-cookie': false, 'auto-redirect': false }, function (error, response, data) {
-      var end = beijingTime(Date.now());
+      var elapsed = (Date.now() - now) / 1000;
       if (error) {
-        $notification.post('iios.Club', '请求失败', String(error) + '\n执行结束 ' + end);
+        $notification.post('iios.Club', '请求失败', String(error));
+        console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
       } else {
         var status = response ? response.status : 0;
-        var detail = status >= 200 && status < 300 ? '签到成功' : (status === 412 ? '今天已签到' : '签到失败');
-        var body = '执行结束 ' + end;
+        var detail = status >= 200 && status < 300 ? '签到成功' : (status === 412 ? '今日已签' : '签到失败');
+        var line = detail;
         if (status >= 200 && status < 300 || status === 412) {
           var s = recordSuccessDay();
-          body = '连续签到 ' + s + ' 天\n执行结束 ' + end;
+          line = detail + ' | 连续 ' + s + ' 天';
         }
-        console.log('📣 系统通知:\niios.Club\n\n' + detail + '\n' + body); $notification.post('iios.Club', detail, body);
+        console.log('📣 系统通知:\niios.Club\n\n' + line);
+        console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
+        $notification.post('iios.Club', line, '');
       }
-      $done();
+      $done({});
     });
   }
 

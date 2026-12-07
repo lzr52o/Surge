@@ -782,22 +782,30 @@
     };
     if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
     $httpClient.post({ url: FULL_URL, headers: headers, body: res.d }, function (error, response, data) {
-      var end = beijingTime(Date.now());
+      var elapsed = (Date.now() - now) / 1000;
       if (error) {
-        $notification.post('iios.Club', '请求失败', String(error) + '\n执行结束 ' + end);
+        $notification.post('iios.Club', '请求失败', String(error));
+        console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
       } else {
         var status = response ? response.status : 0;
         if (status >= 200 && status < 300) {
           var s1 = recordSuccessDay();
-          $notification.post('iios.Club', '今日已签到', '连续签到 ' + s1 + ' 天\n执行结束 ' + end);
+          var line1 = '签到成功 | 连续 ' + s1 + ' 天';
+          $notification.post('iios.Club', line1, '');
+          console.log('📣 系统通知:\niios.Club\n\n' + line1);
+          console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
         } else if (status === 412) {
           var s2 = recordSuccessDay();
-          $notification.post('iios.Club', '今天已签到', '连续签到 ' + s2 + ' 天\n执行结束 ' + end);
+          var line2 = '今日已签 | 连续 ' + s2 + ' 天';
+          $notification.post('iios.Club', line2, '');
+          console.log('📣 系统通知:\niios.Club\n\n' + line2);
+          console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
         } else {
-          $notification.post('iios.Club', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE\n执行结束 ' + end);
+          $notification.post('iios.Club', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
+          console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
         }
       }
-      $done();
+      $done({});
     });
   }
 
