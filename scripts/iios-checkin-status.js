@@ -1,4 +1,4 @@
-// iios 签到：查看本地保存的凭证状态（手动点一下运行，弹通知显示）
+// iios.club：查看本地保存的凭证状态（手动点一下运行，弹通知显示）
 // 参数框写不回去，所以用这个看：只显示掩码，不显示完整凭证
 (function () {
   'use strict';
@@ -40,6 +40,6 @@
   lines.push('参数框：TOKEN ' + (usableArg(args.TOKEN) ? '已填' : '未填') + ' / CF ' + (usableArg(args.CF_CLEARANCE) ? '已填' : '未填'));
   lines.push('签到优先用参数框填的值，没填才用本地保存的');
 
-  $notification.post('iios 签到', '凭证状态', lines.join('\n'));
+  $notification.post('iios.club', '凭证状态', lines.join('\n'));
   $done();
 })();

@@ -706,7 +706,7 @@
       changed = true;
     }
     if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
-      $notification.post('iios 签到', '凭证已更新', 'TOKEN ' + mask($persistentStore.read(STORE_TOKEN) || '') + '\nCF ' + mask($persistentStore.read(STORE_CF) || ''));
+      $notification.post('iios.club', '凭证已更新', 'TOKEN ' + mask($persistentStore.read(STORE_TOKEN) || '') + '\nCF ' + mask($persistentStore.read(STORE_CF) || ''));
     }
     $done({});
   }
@@ -757,7 +757,7 @@
     var cf = usableArg(args.CF_CLEARANCE) || $persistentStore.read(STORE_CF) || '';
     var ua = $persistentStore.read(STORE_UA) || UA;
     if (!token) {
-      $notification.post('iios 签到', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
+      $notification.post('iios.club', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
       $done();
       return;
     }
@@ -784,17 +784,17 @@
     $httpClient.post({ url: FULL_URL, headers: headers, body: res.d }, function (error, response, data) {
       var end = beijingTime(Date.now());
       if (error) {
-        $notification.post('iios 签到', '请求失败', String(error) + '\n执行结束 ' + end);
+        $notification.post('iios.club', '请求失败', String(error) + '\n执行结束 ' + end);
       } else {
         var status = response ? response.status : 0;
         if (status >= 200 && status < 300) {
           var s1 = recordSuccessDay();
-          $notification.post('iios 签到', '今日已签到', '连续签到 ' + s1 + ' 天\n执行结束 ' + end);
+          $notification.post('iios.club', '今日已签到', '连续签到 ' + s1 + ' 天\n执行结束 ' + end);
         } else if (status === 412) {
           var s2 = recordSuccessDay();
-          $notification.post('iios 签到', '今天已签到', '连续签到 ' + s2 + ' 天\n执行结束 ' + end);
+          $notification.post('iios.club', '今天已签到', '连续签到 ' + s2 + ' 天\n执行结束 ' + end);
         } else {
-          $notification.post('iios 签到', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE\n执行结束 ' + end);
+          $notification.post('iios.club', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE\n执行结束 ' + end);
         }
       }
       $done();
