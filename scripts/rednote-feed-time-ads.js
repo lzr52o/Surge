@@ -2,6 +2,8 @@
 // 时间逻辑：meichiny/rednote-feed-time 原样保留
 // 首页去广告：fmz200/wool_scripts Scripts/xiaohongshu/xiaohongshu.js /v6/homefeed 段，判断条件原样保留
 // 2026-12-08 加：首页只留图文，视频笔记整个滤掉（note.type=video / video_info_v2 两个标记都认）
+// 2026-12-08 加：模块参数开关「显示视频」，0=只留图文（默认），1=显示视频；改开关不用更新模块，下次刷首页就生效
+// 开关取值：Surge 模块参数经 $argument 传进脚本
 // 顺序：先过滤广告和视频，再给剩下的笔记加时间前缀
 // 只处理首页 homefeed；开屏、搜索、关注页不在这个脚本里
 // 注意：旧的「小红书去广告」和旧的「小红书 Feed 时间」都要关掉，只开这一个，否则 Surge 一个请求只跑第一个脚本
@@ -73,10 +75,11 @@ function processItem(item) {
 }
 
 if (Array.isArray(obj?.data)) {
+  const showVideo = String(typeof $argument !== 'undefined' && $argument ? $argument['显示视频'] : '0') === '1';
   const kept = [];
   for (const item of obj.data) {
     if (isHomefeedAd(item)) continue;
-    if (isVideoNote(item)) continue;
+    if (!showVideo && isVideoNote(item)) continue;
     if (item?.related_ques) {
       delete item.related_ques;
     }
