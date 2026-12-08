@@ -33,6 +33,22 @@
     }
     return new Uint8Array(out);
   }
+  function utf8Decode(bytes) {
+    var s = '', i = 0;
+    while (i < bytes.length) {
+      var c = bytes[i++];
+      if (c < 0x80) s += String.fromCharCode(c);
+      else if ((c & 0xe0) === 0xc0) {
+        s += String.fromCharCode(((c & 0x1f) << 6) | (bytes[i++] & 63));
+      } else if ((c & 0xf0) === 0xe0) {
+        s += String.fromCharCode(((c & 0x0f) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63));
+      } else {
+        var cp = (((c & 0x07) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63)) - 0x10000;
+        s += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff));
+      }
+    }
+    return s;
+  }
   function hexLower(bytes) {
     var s = '';
     for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
@@ -56,6 +72,30 @@
       s += B64[(n2 >> 18) & 63] + B64[(n2 >> 12) & 63] + B64[(n2 >> 6) & 63] + '=';
     }
     return s;
+  }
+  var B64_REV = (function () {
+    var rev = {};
+    for (var i = 0; i < B64.length; i++) rev[B64.charAt(i)] = i;
+    return rev;
+  })();
+  function base64Decode(str) {
+    str = String(str).replace(/[^A-Za-z0-9+/]/g, '');
+    var out = [], i;
+    for (i = 0; i + 4 <= str.length; i += 4) {
+      var n = (B64_REV[str.charAt(i)] << 18) | (B64_REV[str.charAt(i + 1)] << 12) |
+              (B64_REV[str.charAt(i + 2)] << 6) | B64_REV[str.charAt(i + 3)];
+      out.push((n >> 16) & 255, (n >> 8) & 255, n & 255);
+    }
+    var r = str.length - i;
+    if (r === 2) {
+      var n2 = (B64_REV[str.charAt(i)] << 18) | (B64_REV[str.charAt(i + 1)] << 12);
+      out.push((n2 >> 16) & 255);
+    } else if (r === 3) {
+      var n3 = (B64_REV[str.charAt(i)] << 18) | (B64_REV[str.charAt(i + 1)] << 12) |
+               (B64_REV[str.charAt(i + 2)] << 6);
+      out.push((n3 >> 16) & 255, (n3 >> 8) & 255);
+    }
+    return new Uint8Array(out);
   }
   var B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
   function base58(bytes) {
@@ -326,6 +366,35 @@
     var tag = new Uint8Array(16);
     for (var t = 0; t < 16; t++) tag[t] = s[t] ^ ej0[t];
     return concat(ct, tag);
+  }
+  function aesGcmDecrypt(key, nonce, ctWithTag) {
+    // 解密方向（encrypt 的逆操作，复用 aesEncryptBlock / ghash）：先验 tag 再解密。
+    if (ctWithTag.length < 16) throw new Error('ciphertext too short');
+    var rk = aes256ExpandKey(key);
+    var h = aesEncryptBlock(rk, new Uint8Array(16));
+    var j0 = concat(nonce, new Uint8Array([0, 0, 0, 1]));
+    var ct = ctWithTag.subarray(0, ctWithTag.length - 16);
+    var tag = ctWithTag.subarray(ctWithTag.length - 16);
+    var paddedCt = new Uint8Array(((ct.length + 15) >> 4) << 4);
+    paddedCt.set(ct);
+    var lenBlock = concat(u64be(0), u64be(ct.length * 8));
+    var s = ghash(h, concat(paddedCt, lenBlock));
+    var ej0 = aesEncryptBlock(rk, j0);
+    for (var t = 0; t < 16; t++) {
+      if ((s[t] ^ ej0[t]) !== tag[t]) throw new Error('GCM tag mismatch');
+    }
+    var pt = new Uint8Array(ct.length);
+    var counter = new Uint8Array(j0);
+    for (var off = 0; off < ct.length; off += 16) {
+      var ctrVal = ((counter[12] << 24) | (counter[13] << 16) | (counter[14] << 8) | counter[15]) >>> 0;
+      ctrVal = (ctrVal + 1) >>> 0;
+      counter[12] = (ctrVal >>> 24) & 255; counter[13] = (ctrVal >>> 16) & 255;
+      counter[14] = (ctrVal >>> 8) & 255; counter[15] = ctrVal & 255;
+      var ks = aesEncryptBlock(rk, counter);
+      var n = Math.min(16, ct.length - off);
+      for (var i = 0; i < n; i++) pt[off + i] = ct[off + i] ^ ks[i];
+    }
+    return pt;
   }
 
   // ---------- ChaCha20-Poly1305 ----------
@@ -640,6 +709,126 @@
     return { s: s, d: d };
   }
 
+  // ---------- d(): 响应解密（纯 JS 复刻站点 WASM d()，无 WebCrypto 依赖） ----------
+  // 输入与站点拦截器一致：host / 完整 URL / 方法大写 / UA / Authorization 原值 /
+  // 该次请求的 X-Timestamp / 响应头 x-signature（'1' + base64(57 字节)）/
+  // 响应体 resp.data（base64 密文）。
+  // 两段解密：① x-signature 解出 41 字节 pt1（密钥材料，不是 JSON）；
+  // ② 由 pt1 派生第二组 key/nonce 再解响应体，得到真正 JSON。
+  // 任何一步失败抛错，由调用方静默回落。
+  function deriveKeyNonce(o) {
+    var tsBE = u64be(o.ts);
+    var md5ts = md5(tsBE);
+    var md5url = md5(utf8(o.url));
+    var md5ua = md5(utf8(o.ua));
+    var shaTs = sha256(tsBE);
+    var b64ts = base64(tsBE);
+    var A16 = md5s(concat(utf8(o.host), utf8(o.url)));
+    var sUA = sha256s(utf8(o.ua));
+    var B16 = sUA.subarray(0, 16);
+    var T16 = sUA.subarray(16, 32);
+    var sM = sha256s(utf8(o.method));
+    var X = sM.subarray(0, 16);
+    var Y = sM.subarray(16, 32);
+    var T32 = concat(A16, B16);
+    var key1 = sha256(concat(T32, T16));
+    var hmac1msg = base64(concat(md5ts, utf8(hexLowerStr(o.method))));
+    var AES = hmacSha256(key1, utf8(hmac1msg));
+    var hmac2msg = concat(AES, md5url, utf8(b64ts), utf8(o.auth));
+    var HMAC2 = hmacSha256(sha256(utf8(o.ua)), hmac2msg);
+    var hmac2Hex = hexLower(HMAC2);
+    var v92 = concat(utf8(hmac2Hex.slice(0, 12)), md5ua, shaTs, X, Y);
+    var nonceFull = hmacSha256(sha256(AES), utf8(base64(v92)));
+    return { AES: AES, nonce: nonceFull.subarray(0, 12), hmac2Hex: hmac2Hex };
+  }
+  function sigToCt(sig) {
+    if (sig.length !== 57) throw new Error('sig must be 57 bytes, got ' + sig.length);
+    var ct = new Uint8Array(57);
+    ct[0] = 0xd4 | (sig[0] >> 6);
+    for (var i = 1; i < 57; i++) ct[i] = ((sig[i - 1] << 2) & 0xff) | (sig[i] >> 6);
+    return ct;
+  }
+  // 第二组 key/nonce：由第一段明文 pt1（41 字节）派生。
+  // X = SHA256(pt1[0:8])；S = SHA256*( base64(host+URL) ‖ X ‖ pt1[8:41] )（129 字节）；
+  // HMAC key = SHA256(S)；key2 = HMAC-SHA256(HMAC key, base64( base64(method) ‖ MD5(UA) ‖ auth ))；
+  // nonce2 = HMAC#2 十六进制前 12 位 ASCII（即 v92 开头）。
+  function deriveBodyKey(o, pt1, hmac2Hex) {
+    if (!pt1 || pt1.length !== 41) throw new Error('pt1 must be 41 bytes, got ' + (pt1 ? pt1.length : pt1));
+    var X = sha256(pt1.subarray(0, 8));
+    var sIn = concat(utf8(base64(concat(utf8(o.host), utf8(o.url)))), X, pt1.subarray(8));
+    var S = sha256s(sIn);
+    var hmacKey = sha256(S);
+    var preMsg = concat(utf8(base64(utf8(o.method))), md5(utf8(o.ua)), utf8(o.auth));
+    var key2 = hmacSha256(hmacKey, utf8(base64(preMsg)));
+    var iv2 = utf8(hmac2Hex.slice(0, 12));
+    return { key: key2, nonce: iv2 };
+  }
+  function decryptResponse(o) {
+    var d = deriveKeyNonce(o);
+    var sig = o.sig;
+    if (typeof sig === 'string') {
+      if (sig.charAt(0) === '1') sig = sig.slice(1);
+      sig = base64Decode(sig);
+    }
+    var pt1 = aesGcmDecrypt(d.AES, d.nonce, sigToCt(sig));
+    var b2 = deriveBodyKey(o, pt1, d.hmac2Hex);
+    var body = o.body;
+    if (typeof body === 'string') {
+      body = body.trim();
+      if (body.charAt(0) === '"') { try { body = JSON.parse(body); } catch (e) {} }
+    }
+    return aesGcmDecrypt(b2.key, b2.nonce, base64Decode(body));
+  }
+
+  var INFO_BASE = 'https://' + HOST + '/api';
+  var INFO_URL = INFO_BASE + '/user/info';
+  // 签到成功后取总积分：GET /user/info（同款 e() 加密），用该次请求的
+  // X-Timestamp、响应头 x-signature 与响应体两段解密。任何一步失败返回 null，
+  // 调用方静默回落到不带积分的通知，绝不影响签到显示。
+  function fetchPoints(auth, cf, ua, cb) {
+    try {
+      var headerTs = Date.now();
+      var res = eCompute({
+        method: 'GET', url: '/user/info', baseURL: INFO_BASE, data: '',
+        auth: auth, ua: ua, host: HOST, headerTs: headerTs, now: Date.now(),
+        R1: random12(), R2: random12()
+      });
+      var headers = {
+        'Authorization': auth,
+        'X-Timestamp': String(headerTs),
+        'X-Signature': res.s,
+        'User-Agent': ua,
+        'Accept': 'application/json, text/plain, */*',
+        'Origin': 'https://www.iios.club',
+        'Referer': 'https://www.iios.club/'
+      };
+      if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
+      $httpClient.get({ url: INFO_URL, headers: headers }, function (error, response, data) {
+        if (error || !response) { cb(null); return; }
+        try {
+          var sig = headerValue(response.headers, 'x-signature');
+          if (!sig) { cb(null); return; }
+          var pt = decryptResponse({
+            host: HOST, url: INFO_URL, method: 'GET', ua: ua, auth: auth, ts: headerTs, sig: sig, body: data
+          });
+          var obj = JSON.parse(utf8Decode(pt));
+          var pts = obj && obj.result ? obj.result.points : undefined;
+          cb(typeof pts === 'number' ? pts : null);
+        } catch (e) { cb(null); }
+      });
+    } catch (e) { cb(null); }
+  }
+  function postWithPoints(baseLine, auth, cf, ua, elapsed) {
+    fetchPoints(auth, cf, ua, function (points) {
+      var line = baseLine;
+      if (typeof points === 'number') line += ' | 总积分 ' + points;
+      $notification.post('iios.Club', line, '');
+      console.log('📣 系统通知:\niios.Club\n\n' + line);
+      console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
+      $done({});
+    });
+  }
+
   function random12() {
     var out = new Uint8Array(12);
     if (typeof crypto !== 'undefined' && crypto && crypto.getRandomValues) {
@@ -667,7 +856,11 @@
       eCompute: eCompute, sha256: sha256, sha256s: sha256s, md5: md5, md5s: md5s,
       hmacSha256: hmacSha256, aesGcmEncrypt: aesGcmEncrypt,
       chachaPolyEncrypt: chachaPolyEncrypt, rc4Variant: rc4Variant,
-      f60: f60, base58: base58, base64: base64, utf8: utf8, hexLower: hexLower
+      f60: f60, base58: base58, base64: base64, utf8: utf8, hexLower: hexLower,
+      base64Decode: base64Decode, utf8Decode: utf8Decode,
+      aesGcmDecrypt: aesGcmDecrypt, deriveKeyNonce: deriveKeyNonce,
+      sigToCt: sigToCt, decryptResponse: decryptResponse,
+      deriveBodyKey: deriveBodyKey
     };
   }
 
@@ -786,26 +979,21 @@
       if (error) {
         $notification.post('iios.Club', '请求失败', String(error));
         console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
+        $done({});
       } else {
         var status = response ? response.status : 0;
         if (status >= 200 && status < 300) {
           var s1 = recordSuccessDay();
-          var line1 = '签到成功 | 连续 ' + s1 + ' 天';
-          $notification.post('iios.Club', line1, '');
-          console.log('📣 系统通知:\niios.Club\n\n' + line1);
-          console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
+          postWithPoints('签到成功 | 连续 ' + s1 + ' 天', auth, cf, ua, elapsed);
         } else if (status === 412) {
           var s2 = recordSuccessDay();
-          var line2 = '今日已签 | 连续 ' + s2 + ' 天';
-          $notification.post('iios.Club', line2, '');
-          console.log('📣 系统通知:\niios.Club\n\n' + line2);
-          console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
+          postWithPoints('今日已签 | 连续 ' + s2 + ' 天', auth, cf, ua, elapsed);
         } else {
           $notification.post('iios.Club', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
           console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
+          $done({});
         }
       }
-      $done({});
     });
   }
 
