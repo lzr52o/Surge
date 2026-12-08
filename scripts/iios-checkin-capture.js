@@ -883,6 +883,14 @@
     var auth = headerValue(headers, 'Authorization');
     var cookie = headerValue(headers, 'Cookie');
     var ua = headerValue(headers, 'User-Agent');
+    // 去掉 br：站方回 br 压缩时 Surge 交给 http-response 脚本的 body 是空的，
+    // 改成 gzip/deflate 后 body 才能拿到，总积分抓取才有内容可解。
+    var ae = headerValue(headers, 'Accept-Encoding');
+    if (ae && /br/i.test(ae)) {
+      for (var k in headers) {
+        if (k.toLowerCase() === 'accept-encoding') headers[k] = 'gzip, deflate';
+      }
+    }
     var token = auth.replace(/^Basic\s+/i, '');
     var m = cookie.match(/(?:^|;\s*)cf_clearance=([^;]+)/);
     var cf = m ? m[1] : '';
