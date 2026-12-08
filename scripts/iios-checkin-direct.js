@@ -1,12 +1,14 @@
-// iios.club 签到（纯 JS 复刻站点 WASM e()，无 Node crypto / WebCrypto 依赖）
+// iios.Club 签到（纯 JS 复刻站点 WASM e()，无 Node crypto / WebCrypto 依赖）
 // 凭证：优先读 Surge 本地抓取保存的 TOKEN / CF_CLEARANCE / UA；模块参数仅作备用
 (function () {
   'use strict';
   var UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1';
   var HOST = 'www.iios.club';
-  var BASE_URL = 'https://www.iios.club/api';
+  var STORE_TOKEN = 'iios.club.token';
+  var STORE_UA = 'iios.club.user_agent';
+  var BASE_URL = '/api';
   var URL_PATH = '/task';
-  var FULL_URL = BASE_URL + URL_PATH;
+  var FULL_URL = 'https://www.iios.club/api/task';
   var METHOD = 'POST';
   var DATA = '{"type":2,"webapp":false}';
 
@@ -33,6 +35,22 @@
     }
     return new Uint8Array(out);
   }
+  function utf8Decode(bytes) {
+    var s = '', i = 0;
+    while (i < bytes.length) {
+      var c = bytes[i++];
+      if (c < 0x80) s += String.fromCharCode(c);
+      else if ((c & 0xe0) === 0xc0) {
+        s += String.fromCharCode(((c & 0x1f) << 6) | (bytes[i++] & 63));
+      } else if ((c & 0xf0) === 0xe0) {
+        s += String.fromCharCode(((c & 0x0f) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63));
+      } else {
+        var cp = (((c & 0x07) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63)) - 0x10000;
+        s += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff));
+      }
+    }
+    return s;
+  }
   function hexLower(bytes) {
     var s = '';
     for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
@@ -56,6 +74,30 @@
       s += B64[(n2 >> 18) & 63] + B64[(n2 >> 12) & 63] + B64[(n2 >> 6) & 63] + '=';
     }
     return s;
+  }
+  var B64_REV = (function () {
+    var rev = {};
+    for (var i = 0; i < B64.length; i++) rev[B64.charAt(i)] = i;
+    return rev;
+  })();
+  function base64Decode(str) {
+    str = String(str).replace(/[^A-Za-z0-9+/]/g, '');
+    var out = [], i;
+    for (i = 0; i + 4 <= str.length; i += 4) {
+      var n = (B64_REV[str.charAt(i)] << 18) | (B64_REV[str.charAt(i + 1)] << 12) |
+              (B64_REV[str.charAt(i + 2)] << 6) | B64_REV[str.charAt(i + 3)];
+      out.push((n >> 16) & 255, (n >> 8) & 255, n & 255);
+    }
+    var r = str.length - i;
+    if (r === 2) {
+      var n2 = (B64_REV[str.charAt(i)] << 18) | (B64_REV[str.charAt(i + 1)] << 12);
+      out.push((n2 >> 16) & 255);
+    } else if (r === 3) {
+      var n3 = (B64_REV[str.charAt(i)] << 18) | (B64_REV[str.charAt(i + 1)] << 12) |
+               (B64_REV[str.charAt(i + 2)] << 6);
+      out.push((n3 >> 16) & 255, (n3 >> 8) & 255);
+    }
+    return new Uint8Array(out);
   }
   var B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
   function base58(bytes) {
@@ -326,6 +368,35 @@
     var tag = new Uint8Array(16);
     for (var t = 0; t < 16; t++) tag[t] = s[t] ^ ej0[t];
     return concat(ct, tag);
+  }
+  function aesGcmDecrypt(key, nonce, ctWithTag) {
+    // 解密方向（encrypt 的逆操作，复用 aesEncryptBlock / ghash）：先验 tag 再解密。
+    if (ctWithTag.length < 16) throw new Error('ciphertext too short');
+    var rk = aes256ExpandKey(key);
+    var h = aesEncryptBlock(rk, new Uint8Array(16));
+    var j0 = concat(nonce, new Uint8Array([0, 0, 0, 1]));
+    var ct = ctWithTag.subarray(0, ctWithTag.length - 16);
+    var tag = ctWithTag.subarray(ctWithTag.length - 16);
+    var paddedCt = new Uint8Array(((ct.length + 15) >> 4) << 4);
+    paddedCt.set(ct);
+    var lenBlock = concat(u64be(0), u64be(ct.length * 8));
+    var s = ghash(h, concat(paddedCt, lenBlock));
+    var ej0 = aesEncryptBlock(rk, j0);
+    for (var t = 0; t < 16; t++) {
+      if ((s[t] ^ ej0[t]) !== tag[t]) throw new Error('GCM tag mismatch');
+    }
+    var pt = new Uint8Array(ct.length);
+    var counter = new Uint8Array(j0);
+    for (var off = 0; off < ct.length; off += 16) {
+      var ctrVal = ((counter[12] << 24) | (counter[13] << 16) | (counter[14] << 8) | counter[15]) >>> 0;
+      ctrVal = (ctrVal + 1) >>> 0;
+      counter[12] = (ctrVal >>> 24) & 255; counter[13] = (ctrVal >>> 16) & 255;
+      counter[14] = (ctrVal >>> 8) & 255; counter[15] = ctrVal & 255;
+      var ks = aesEncryptBlock(rk, counter);
+      var n = Math.min(16, ct.length - off);
+      for (var i = 0; i < n; i++) pt[off + i] = ct[off + i] ^ ks[i];
+    }
+    return pt;
   }
 
   // ---------- ChaCha20-Poly1305 ----------
@@ -640,125 +711,129 @@
     return { s: s, d: d };
   }
 
-  function random12() {
-    var out = new Uint8Array(12);
-    if (typeof crypto !== 'undefined' && crypto && crypto.getRandomValues) {
-      crypto.getRandomValues(out);
-    } else {
-      for (var i = 0; i < 12; i++) out[i] = Math.floor(Math.random() * 256);
+  // ---------- d(): 响应解密（纯 JS 复刻站点 WASM d()，无 WebCrypto 依赖） ----------
+  // 输入与站点拦截器一致：host / 完整 URL / 方法大写 / UA / Authorization 原值 /
+  // 该次请求的 X-Timestamp / 响应头 x-signature（'1' + base64(57 字节)）/
+  // 响应体 resp.data（base64 密文）。
+  // 两段解密：① x-signature 解出 41 字节 pt1（密钥材料，不是 JSON）；
+  // ② 由 pt1 派生第二组 key/nonce 再解响应体，得到真正 JSON。
+  // 任何一步失败抛错，由调用方静默回落。
+  function deriveKeyNonce(o) {
+    var tsBE = u64be(o.ts);
+    var md5ts = md5(tsBE);
+    var md5url = md5(utf8(o.url));
+    var md5ua = md5(utf8(o.ua));
+    var shaTs = sha256(tsBE);
+    var b64ts = base64(tsBE);
+    var A16 = md5s(concat(utf8(o.host), utf8(o.url)));
+    var sUA = sha256s(utf8(o.ua));
+    var B16 = sUA.subarray(0, 16);
+    var T16 = sUA.subarray(16, 32);
+    var sM = sha256s(utf8(o.method));
+    var X = sM.subarray(0, 16);
+    var Y = sM.subarray(16, 32);
+    var T32 = concat(A16, B16);
+    var key1 = sha256(concat(T32, T16));
+    var hmac1msg = base64(concat(md5ts, utf8(hexLowerStr(o.method))));
+    var AES = hmacSha256(key1, utf8(hmac1msg));
+    var hmac2msg = concat(AES, md5url, utf8(b64ts), utf8(o.auth));
+    var HMAC2 = hmacSha256(sha256(utf8(o.ua)), hmac2msg);
+    var hmac2Hex = hexLower(HMAC2);
+    var v92 = concat(utf8(hmac2Hex.slice(0, 12)), md5ua, shaTs, X, Y);
+    var nonceFull = hmacSha256(sha256(AES), utf8(base64(v92)));
+    return { AES: AES, nonce: nonceFull.subarray(0, 12), hmac2Hex: hmac2Hex };
+  }
+  // sigToCt 只用于带 '1' 前缀的签名：去掉 '1' 后 base64 解码，再按比特流左移 2 位、
+  // 前面补头字节 0xd4|(sig[0]>>6)，末尾丢 1 字节。长度不限（57 字节假向量已验）。
+  function sigToCt(sig) {
+    var ct = new Uint8Array(sig.length);
+    ct[0] = 0xd4 | (sig[0] >> 6);
+    for (var i = 1; i < sig.length; i++) ct[i] = ((sig[i - 1] << 2) & 0xff) | (sig[i] >> 6);
+    return ct;
+  }
+  // 第二组 key/nonce：由第一段明文 pt1（41 字节）派生。
+  // X = SHA256(pt1[0:8])；S = SHA256*( base64(host+URL) ‖ X ‖ pt1[8:41] )（129 字节）；
+  // HMAC key = SHA256(S)；key2 = HMAC-SHA256(HMAC key, base64( base64(method) ‖ MD5(UA) ‖ auth ))；
+  // nonce2 = HMAC#2 十六进制前 12 位 ASCII（即 v92 开头）。
+  function deriveBodyKey(o, pt1, hmac2Hex) {
+    if (!pt1 || (pt1.length !== 41 && pt1.length !== 20)) throw new Error('pt1 must be 41 or 20 bytes, got ' + (pt1 ? pt1.length : pt1));
+    var X = sha256(pt1.subarray(0, 8));
+    var sIn = concat(utf8(base64(concat(utf8(o.host), utf8(o.url)))), X, pt1.subarray(8));
+    var S = sha256s(sIn);
+    var hmacKey = sha256(S);
+    var preMsg = concat(utf8(base64(utf8(o.method))), md5(utf8(o.ua)), utf8(o.auth));
+    var key2 = hmacSha256(hmacKey, utf8(base64(preMsg)));
+    var iv2 = utf8(hmac2Hex.slice(0, 12));
+    return { key: key2, nonce: iv2 };
+  }
+  function decryptResponse(o) {
+    var d = deriveKeyNonce(o);
+    var sig = o.sig;
+    var shifted = false;
+    if (typeof sig === 'string') {
+      // 真机验证（2026-12-08，本地 WASM oracle 双探针）：
+      // x-signature 带 '1' 前缀时，去掉 '1' 再 base64 解码、经 sigToCt 移位才得到密文；
+      // 不带 '1' 时（真机 48 字符签名），base64 解码后就是密文原样，不移位。
+      if (sig.charAt(0) === '1') { sig = sig.slice(1); shifted = true; }
+      sig = base64Decode(sig);
     }
-    return out;
+    var ct = shifted ? sigToCt(sig) : sig;
+    var pt1 = aesGcmDecrypt(d.AES, d.nonce, ct);
+    var b2 = deriveBodyKey(o, pt1, d.hmac2Hex);
+    var body = o.body;
+    if (typeof body === 'string') {
+      body = body.trim();
+      if (body.charAt(0) === '"') { try { body = JSON.parse(body); } catch (e) {} }
+    }
+    return aesGcmDecrypt(b2.key, b2.nonce, base64Decode(body));
   }
 
-  function parseArgument(arg) {
-    var out = {};
-    if (!arg) return out;
-    if (typeof arg === 'object') return arg;
-    String(arg).split('&').forEach(function (pair) {
-      var idx = pair.indexOf('=');
-      if (idx > 0) out[pair.slice(0, idx).trim()] = pair.slice(idx + 1).trim();
-    });
-    return out;
-  }
-
-  // expose for Node verification harness
-  if (typeof globalThis !== 'undefined') {
-    globalThis.__iios = {
-      eCompute: eCompute, sha256: sha256, sha256s: sha256s, md5: md5, md5s: md5s,
-      hmacSha256: hmacSha256, aesGcmEncrypt: aesGcmEncrypt,
-      chachaPolyEncrypt: chachaPolyEncrypt, rc4Variant: rc4Variant,
-      f60: f60, base58: base58, base64: base64, utf8: utf8, hexLower: hexLower
-    };
-  }
-
-  var STORE_TOKEN = 'iios.club.token';
-  var STORE_CF = 'iios.club.cf_clearance';
-  var STORE_UA = 'iios.club.user_agent';
-
-  function headerValue(headers, name) {
-    if (!headers) return '';
-    var lower = name.toLowerCase();
-    for (var k in headers) {
-      if (k.toLowerCase() === lower) return headers[k] || '';
-    }
-    return '';
-  }
-
-  function capture() {
-    var headers = (typeof $request !== 'undefined' && $request.headers) || {};
-    var auth = headerValue(headers, 'Authorization');
-    var cookie = headerValue(headers, 'Cookie');
-    var ua = headerValue(headers, 'User-Agent');
-    var token = auth.replace(/^Basic\s+/i, '');
-    var m = cookie.match(/(?:^|;\s*)cf_clearance=([^;]+)/);
-    var cf = m ? m[1] : '';
-    var changed = false;
-    if (token && $persistentStore.read(STORE_TOKEN) !== token) {
-      $persistentStore.write(token, STORE_TOKEN);
-      changed = true;
-    }
-    if (cf && $persistentStore.read(STORE_CF) !== cf) {
-      $persistentStore.write(cf, STORE_CF);
-      changed = true;
-    }
-    if (ua && $persistentStore.read(STORE_UA) !== ua) {
-      $persistentStore.write(ua, STORE_UA);
-      changed = true;
-    }
-    if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
-      $notification.post('苹果软件站', '', '凭证已更新');
-    }
+  var INFO_BASE = 'https://' + HOST + '/api';
+  var INFO_URL = INFO_BASE + '/user/info';
+  // 签到成功后取总积分：GET /user/info（同款 e() 加密），用该次请求的
+  // X-Timestamp、响应头 x-signature 与响应体两段解密。任何一步失败返回 null，
+  // 调用方静默回落到不带积分的通知，绝不影响签到显示。
+  function captureResponse() {
+    try {
+    $notification.post('iios.Club', '抓取已触发', '正在读 /user/info 响应…');
+    var token = $persistentStore.read(STORE_TOKEN) || '';
+    var ua = $persistentStore.read(STORE_UA) || UA;
+    var reqH = ($request && $request.headers) || {};
+    var resH = ($response && $response.headers) || {};
+    var body = ($response && $response.body) || '';
+    var sig = resH['x-signature'] || resH['X-Signature'] || '';
+    var reqS = reqH['X-Signature'] || reqH['x-signature'] || '';
+    var ts = reqH['X-Timestamp'] || reqH['x-timestamp'] || '';
+    var reqBody = ($request && ($request.body || '')) || '';
+    console.log('真实向量：请求 ' + (($request && $request.url) || '') + ' 方法 ' + (($request && $request.method) || ''));
+    console.log('真实向量：请求 body 长度 ' + reqBody.length + '，X-Signature 长度 ' + reqS.length + '，X-Timestamp ' + ts);
+    console.log('真实向量：请求头 Referer=' + (reqH['Referer'] || reqH['referer'] || '无') + ' Accept=' + (reqH['Accept'] || reqH['accept'] || '无') + ' Accept-Language=' + (reqH['Accept-Language'] || reqH['accept-language'] || '无') + ' Content-Type=' + (reqH['Content-Type'] || reqH['content-type'] || '无') + ' Origin=' + (reqH['Origin'] || reqH['origin'] || '无'));
+    console.log('真实向量：响应 x-signature 长度 ' + sig.length + '，响应体长度 ' + body.length);
+    $persistentStore.write(reqS, 'iios.club.real_req_s');
+    $persistentStore.write(ts, 'iios.club.real_req_ts');
+    $persistentStore.write(String(reqBody.length), 'iios.club.real_req_bodylen');
+    $persistentStore.write(sig, 'iios.club.real_resp_sig');
+    $persistentStore.write(body, 'iios.club.real_resp_body');
+    if (!token) { console.log('真实向量：无 token，无法解密'); $notification.post('iios.Club', '已抓到真实响应', '无 token，无法解密'); $done({}); return; }
+    if (!sig || !body) { console.log('真实向量：已触发，但签名长度 ' + sig.length + '，body 长度 ' + body.length + '，拿不到内容'); $notification.post('iios.Club', '已抓到响应', '签名长度 ' + sig.length + '，body 长度 ' + body.length + '，拿不到内容'); $done({}); return; }
+    try {
+      var auth = 'Basic ' + token;
+      var pt = decryptResponse({ host: HOST, url: INFO_URL, method: 'GET', ua: ua, auth: auth, ts: Number(ts), sig: sig, body: body });
+      var txt = utf8Decode(pt);
+      var obj = JSON.parse(txt);
+      var pts = obj && obj.result ? obj.result.points : undefined;
+      console.log('真实向量解密成功：总积分 ' + pts + '，完整 JSON：' + txt);
+      if (typeof pts === 'number') $notification.post('iios.Club', '总积分 ' + pts, '浏览器真实响应解密成功');
+      else $notification.post('iios.Club', '已抓到真实响应', '解密出 JSON 但无 points');
+    } catch (e) { var em = (e && e.message ? e.message : String(e)); console.log('真实向量解密失败：' + em); $notification.post('iios.Club', '解密失败', em.slice(0, 120) + ' | ts=' + ts + ' sig=' + sig.length + ' body=' + body.length); }
+    } catch (e2) { console.log('抓取出错：' + (e2 && e2.message ? e2.message : e2)); $notification.post('iios.Club', '抓取出错', String((e2 && e2.message) || e2)); }
     $done({});
   }
 
-  function usableArg(v) {
-    return v && v !== '请填写' ? v : '';
-  }
-
-  function main() {
-    var args = parseArgument(typeof $argument !== 'undefined' ? $argument : '');
-    var token = usableArg(args.TOKEN) || $persistentStore.read(STORE_TOKEN) || '';
-    var cf = usableArg(args.CF_CLEARANCE) || $persistentStore.read(STORE_CF) || '';
-    var ua = $persistentStore.read(STORE_UA) || UA;
-    if (!token) {
-      $notification.post('苹果软件站', '未获取到凭证', '先打开 iios.club 积分页，让模块自动抓取');
-      $done();
-      return;
-    }
-    var auth = 'Basic ' + token;
-    var headerTs = Date.now();
-    var now = Date.now();
-    var R1 = random12();
-    var R2 = random12();
-    var res = eCompute({
-      method: METHOD, url: URL_PATH, baseURL: BASE_URL, data: DATA,
-      auth: auth, ua: ua, host: HOST, headerTs: headerTs, now: now, R1: R1, R2: R2
-    });
-    var headers = {
-      'Authorization': auth,
-      'X-Timestamp': String(headerTs),
-      'X-Signature': res.s,
-      'Content-Type': 'text/plain',
-      'User-Agent': ua,
-      'Accept': 'application/json, text/plain, */*',
-      'Origin': 'https://www.iios.club',
-      'Referer': 'https://www.iios.club/'
-    };
-    if (cf) headers['Cookie'] = 'cf_clearance=' + cf;
-    $httpClient.post({ url: FULL_URL, headers: headers, body: res.d, timeout: 30, policy: 'DIRECT' }, function (error, response, data) {
-      if (error) {
-        $notification.post('苹果软件站', '请求失败', String(error));
-      } else {
-        var status = response ? response.status : 0;
-        $notification.post('苹果软件站', '状态码 ' + status, status >= 200 && status < 300 ? '签到请求已完成' : '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
-      }
-      $done();
-    });
-  }
-
-  if (typeof $request !== 'undefined' && typeof $done !== 'undefined') {
-    capture();
-  } else if (typeof $httpClient !== 'undefined' && typeof $done !== 'undefined') {
-    main();
+  if (typeof $response !== 'undefined' && $response && typeof $done !== 'undefined') {
+    captureResponse();
+  } else if (typeof $done !== 'undefined') {
+    console.log('真实向量：这是 http-response 脚本，手动点运行没有响应可抓，会直接退出；请用 Safari 打开 iios.club 个人中心，它会自动触发');
+    $done({});
   }
 })();
