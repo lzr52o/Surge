@@ -835,6 +835,7 @@
       if (!sig || !data) return null;
       var pt = decryptResponse({ host: HOST, url: '/api/task', method: 'POST', ua: ua, auth: auth, ts: headerTs, sig: sig, body: data });
       var obj = JSON.parse(utf8Decode(pt));
+      if (obj && typeof obj.token === 'string' && obj.token) { var nt = obj.token.replace(/^Basic\s+/i, ''); if (nt && $persistentStore.read(STORE_TOKEN) !== nt) $persistentStore.write(nt, STORE_TOKEN); }
       var pts = obj && obj.result ? obj.result.points : undefined;
       return (typeof pts === 'number') ? pts : null;
     } catch (e) { return null; }

@@ -846,6 +846,7 @@
       var txt = utf8Decode(pt);
       var obj = JSON.parse(txt);
       var pts = obj && obj.result ? obj.result.points : undefined;
+      if (obj && typeof obj.token === 'string' && obj.token) { var nt = obj.token.replace(/^Basic\s+/i, ''); if (nt && $persistentStore.read(STORE_TOKEN) !== nt) $persistentStore.write(nt, STORE_TOKEN); }
       console.log('真实向量解密成功：总积分 ' + pts + '，完整 JSON：' + txt);
       if (typeof pts === 'number') { $persistentStore.write(String(pts), STORE_POINTS); $notification.post('iios.Club', '数据抓取成功', '总积分 ' + pts); }
       else $notification.post('iios.Club', '数据抓取成功', '已解密但无总积分');
