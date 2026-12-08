@@ -8,7 +8,6 @@
 [Script]
 iios_capture=type=http-request,pattern=^https://www\.iios\.club/api/.*,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/iios-checkin-direct.js,script-update-interval=3600
 iios_realcap=type=http-response,pattern=^https://www\.iios\.club/api/user/info,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/iios-checkin-points-capture.js,script-update-interval=3600
-iios_checkin=type=cron,cronexp="{{{CronExp}}}",wake-system=1,timeout=60,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/iios-checkin-direct.js,script-update-interval=3600,argument=TOKEN={{{TOKEN}}}&CF_CLEARANCE={{{CF_CLEARANCE}}}
 iios_checkin_manual=type=generic,timeout=60,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/iios-checkin-direct.js,script-update-interval=3600,argument=TOKEN={{{TOKEN}}}&CF_CLEARANCE={{{CF_CLEARANCE}}}
 iios_checkin_status=type=generic,timeout=30,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/iios-checkin-status.js,script-update-interval=3600,argument=TOKEN={{{TOKEN}}}&CF_CLEARANCE={{{CF_CLEARANCE}}}
 

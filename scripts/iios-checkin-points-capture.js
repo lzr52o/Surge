@@ -7,6 +7,7 @@
   var STORE_TOKEN = 'iios.club.token';
   var STORE_UA = 'iios.club.user_agent';
   var STORE_POINTS = 'iios.club.total_points';
+  var STORE_TOTAL_DATE = 'iios.club.total_points_date';
   var BASE_URL = '/api';
   var URL_PATH = '/task';
   var FULL_URL = 'https://www.iios.club/api/task';
@@ -848,7 +849,7 @@
       var pts = obj && obj.result ? obj.result.points : undefined;
       if (obj && typeof obj.token === 'string' && obj.token) { var nt = obj.token.replace(/^Basic\s+/i, ''); if (nt && $persistentStore.read(STORE_TOKEN) !== nt) $persistentStore.write(nt, STORE_TOKEN); }
       console.log('真实向量解密成功：总积分 ' + pts + '，完整 JSON：' + txt);
-      if (typeof pts === 'number') { $persistentStore.write(String(pts), STORE_POINTS); $notification.post('iios.Club', '数据抓取成功', '总积分 ' + pts); }
+      if (typeof pts === 'number') { $persistentStore.write(String(pts), STORE_POINTS); var _d = new Date(Date.now() + 8 * 3600 * 1000); function _p(_n) { return (_n < 10 ? '0' : '') + _n; } $persistentStore.write(_d.getUTCFullYear() + '-' + _p(_d.getUTCMonth() + 1) + '-' + _p(_d.getUTCDate()), STORE_TOTAL_DATE); $notification.post('iios.Club', '数据抓取成功', '总积分 ' + pts); }
       else $notification.post('iios.Club', '数据抓取成功', '已解密但无总积分');
     } catch (e) { var em = (e && e.message ? e.message : String(e)); console.log('真实向量解密失败：' + em); $notification.post('iios.Club', '解密失败', em.slice(0, 80) + ' | ts=' + ts + ' sig=' + sig.length + ' body=' + body.length + ' ' + fp); }
     } catch (e2) { console.log('抓取出错：' + (e2 && e2.message ? e2.message : e2)); $notification.post('iios.Club', '抓取出错', String((e2 && e2.message) || e2)); }

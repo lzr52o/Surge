@@ -846,9 +846,18 @@
     var v = parseInt($persistentStore.read(STORE_TODAY_POINTS) || '', 10);
     return isNaN(v) ? null : v;
   }
-  function postWithPoints(baseLine, auth, cf, ua, elapsed) {
+  function postWithPoints(baseLine, earned, auth, cf, ua, elapsed) {
     var line = baseLine;
     var saved = parseInt($persistentStore.read(STORE_POINTS) || '', 10);
+    var today = beijingDate(Date.now());
+    var totalDate = $persistentStore.read(STORE_TOTAL_DATE) || '';
+    // 自动刷新总积分：今天第一次拿到当日所得积分时，总积分 = 存的总积分 + 今日所得，并存回
+    if (typeof earned === 'number' && totalDate !== today && !isNaN(saved)) {
+      var newTotal = saved + earned;
+      $persistentStore.write(String(newTotal), STORE_POINTS);
+      $persistentStore.write(today, STORE_TOTAL_DATE);
+      saved = newTotal;
+    }
     if (!isNaN(saved)) line += ' | 总积分 ' + saved;
     $notification.post('iios.Club 签到', line, '');
     console.log('\n📣 系统通知:\niios.Club 签到\n\n' + line + '\n{}');
@@ -896,6 +905,7 @@
   var STORE_UA = 'iios.club.user_agent';
   var STORE_COOKIE = 'iios.club.cookie';
   var STORE_POINTS = 'iios.club.total_points';
+  var STORE_TOTAL_DATE = 'iios.club.total_points_date';
   var STORE_TODAY_POINTS = 'iios.club.today_points';
   var STORE_TODAY_POINTS_DATE = 'iios.club.today_points_date';
 
@@ -1027,14 +1037,14 @@
           } else { e1 = readTodayPoints(); }
           var line1 = '今日已签 | 连续 ' + s1 + ' 天';
           if (typeof e1 === 'number') line1 += ' | 今日 +' + e1;
-          postWithPoints(line1, auth, cf, ua, elapsed);
+          postWithPoints(line1, e1, auth, cf, ua, elapsed);
         } else if (status === 412) {
           var s2 = recordSuccessDay();
           var e2 = decryptTaskPoints(response, data, auth, ua, headerTs);
           if (typeof e2 !== 'number') e2 = readTodayPoints();
           var line2 = '今日已签 | 连续 ' + s2 + ' 天';
           if (typeof e2 === 'number') line2 += ' | 今日 +' + e2;
-          postWithPoints(line2, auth, cf, ua, elapsed);
+          postWithPoints(line2, e2, auth, cf, ua, elapsed);
         } else {
           $notification.post('iios.Club', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
           console.log('\n🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
