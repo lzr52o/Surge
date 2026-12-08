@@ -4,9 +4,9 @@
   'use strict';
   var UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1';
   var HOST = 'www.iios.club';
-  var BASE_URL = 'https://www.iios.club/api';
+  var BASE_URL = '/api';
   var URL_PATH = '/task';
-  var FULL_URL = BASE_URL + URL_PATH;
+  var FULL_URL = 'https://www.iios.club/api/task';
   var METHOD = 'POST';
   var DATA = '{"type":2,"webapp":false}';
 
