@@ -873,7 +873,9 @@
     fetchPoints(auth, cf, ua, function (points) {
       var line = baseLine;
       if (typeof points !== 'number') {
-        var saved = parseInt($persistentStore.read(STORE_POINTS) || '', 10);
+        var rawSaved = $persistentStore.read(STORE_POINTS) || '';
+        console.log('取积分回落：本地存的总积分 raw=' + JSON.stringify(rawSaved));
+        var saved = parseInt(rawSaved, 10);
         if (!isNaN(saved)) points = saved;
       }
       if (typeof points === 'number') line += ' | 总积分 ' + points;
