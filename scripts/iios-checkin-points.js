@@ -782,6 +782,7 @@
 
   var INFO_BASE = 'https://' + HOST + '/api';
   var INFO_URL = INFO_BASE + '/user/info';
+  var INFO_URL_REL = '/api/user/info'; // 解密只认相对路径（见 relurl 修复），请求仍走完整地址
   // 签到成功后取总积分：GET /user/info（同款 e() 加密），用该次请求的
   // X-Timestamp、响应头 x-signature 与响应体两段解密。任何一步失败返回 null，
   // 调用方静默回落到不带积分的通知，绝不影响签到显示。
@@ -839,7 +840,7 @@
               if (!sig) { console.log('取积分' + label + '失败：无 x-signature'); done(null, st); return; }
               console.log('取积分' + label + '调试：sig 长度 ' + sig.length + '，响应体长度 ' + (data ? data.length : 0));
               var pt = decryptResponse({
-                host: HOST, url: INFO_URL, method: 'GET', ua: ua, auth: auth, ts: ts2, sig: sig, body: data
+                host: HOST, url: INFO_URL_REL, method: 'GET', ua: ua, auth: auth, ts: ts2, sig: sig, body: data
               });
               var obj = JSON.parse(utf8Decode(pt));
               var pts = obj && obj.result ? obj.result.points : undefined;
@@ -865,9 +866,13 @@
     console.log('取积分入口：签到已回，开始取积分');
     fetchPoints(auth, cf, ua, function (points) {
       var line = baseLine;
+      if (typeof points !== 'number') {
+        var saved = parseInt($persistentStore.read(STORE_POINTS) || '', 10);
+        if (!isNaN(saved)) points = saved;
+      }
       if (typeof points === 'number') line += ' | 总积分 ' + points;
-      $notification.post('iios.Club', line, '');
-      console.log('📣 系统通知:\niios.Club\n\n' + line);
+      $notification.post('iios.Club 签到', line, '');
+      console.log('📣 系统通知:\niios.Club 签到\n\n' + line + '\n{}');
       console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
       $done({});
     });
@@ -911,6 +916,7 @@
   var STORE_TOKEN = 'iios.club.token';
   var STORE_CF = 'iios.club.cf_clearance';
   var STORE_UA = 'iios.club.user_agent';
+  var STORE_POINTS = 'iios.club.total_points';
 
   function headerValue(headers, name) {
     if (!headers) return '';
@@ -929,21 +935,14 @@
     var token = auth.replace(/^Basic\s+/i, '');
     var m = cookie.match(/(?:^|;\s*)cf_clearance=([^;]+)/);
     var cf = m ? m[1] : '';
-    var changed = false;
     if (token && $persistentStore.read(STORE_TOKEN) !== token) {
       $persistentStore.write(token, STORE_TOKEN);
-      changed = true;
     }
     if (cf && $persistentStore.read(STORE_CF) !== cf) {
       $persistentStore.write(cf, STORE_CF);
-      changed = true;
     }
     if (ua && $persistentStore.read(STORE_UA) !== ua) {
       $persistentStore.write(ua, STORE_UA);
-      changed = true;
-    }
-    if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
-      $notification.post('iios.Club', '', '凭证已更新');
     }
     $done({});
   }
