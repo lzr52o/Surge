@@ -1,7 +1,7 @@
 #!name=iios.Club 签到
 #!desc=Echo 签到脚本
 #!category=Echo
-#!date = 2026-12-08 16:00:00
+#!date = 2026-12-08 16:23:00
 #!arguments=CronExp:10 0 * * *,TOKEN:请填写,CF_CLEARANCE:请填写
 #!arguments-desc=CronExp:签到时间 (Cron)\n\n一般不用填：打开 iios.club 积分页会自动抓取并保存在本机。TOKEN / CF_CLEARANCE 仅作手动备用。
 

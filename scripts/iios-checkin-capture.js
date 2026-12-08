@@ -867,6 +867,7 @@
   var STORE_TOKEN = 'iios.club.token';
   var STORE_CF = 'iios.club.cf_clearance';
   var STORE_UA = 'iios.club.user_agent';
+  var STORE_COOKIE = 'iios.club.cookie';
 
   function headerValue(headers, name) {
     if (!headers) return '';
@@ -896,6 +897,10 @@
     }
     if (ua && $persistentStore.read(STORE_UA) !== ua) {
       $persistentStore.write(ua, STORE_UA);
+      changed = true;
+    }
+    if (cookie && $persistentStore.read(STORE_COOKIE) !== cookie) {
+      $persistentStore.write(cookie, STORE_COOKIE);
       changed = true;
     }
     if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
