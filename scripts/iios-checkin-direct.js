@@ -742,10 +742,9 @@
     return { AES: AES, nonce: nonceFull.subarray(0, 12), hmac2Hex: hmac2Hex };
   }
   function sigToCt(sig) {
-    if (sig.length !== 57) throw new Error('sig must be 57 bytes, got ' + sig.length);
-    var ct = new Uint8Array(57);
+    var ct = new Uint8Array(sig.length);
     ct[0] = 0xd4 | (sig[0] >> 6);
-    for (var i = 1; i < 57; i++) ct[i] = ((sig[i - 1] << 2) & 0xff) | (sig[i] >> 6);
+    for (var i = 1; i < sig.length; i++) ct[i] = ((sig[i - 1] << 2) & 0xff) | (sig[i] >> 6);
     return ct;
   }
   // 第二组 key/nonce：由第一段明文 pt1（41 字节）派生。
@@ -753,7 +752,7 @@
   // HMAC key = SHA256(S)；key2 = HMAC-SHA256(HMAC key, base64( base64(method) ‖ MD5(UA) ‖ auth ))；
   // nonce2 = HMAC#2 十六进制前 12 位 ASCII（即 v92 开头）。
   function deriveBodyKey(o, pt1, hmac2Hex) {
-    if (!pt1 || pt1.length !== 41) throw new Error('pt1 must be 41 bytes, got ' + (pt1 ? pt1.length : pt1));
+    if (!pt1 || (pt1.length !== 41 && pt1.length !== 20)) throw new Error('pt1 must be 41 or 20 bytes, got ' + (pt1 ? pt1.length : pt1));
     var X = sha256(pt1.subarray(0, 8));
     var sIn = concat(utf8(base64(concat(utf8(o.host), utf8(o.url)))), X, pt1.subarray(8));
     var S = sha256s(sIn);
@@ -766,18 +765,25 @@
   function decryptResponse(o) {
     var d = deriveKeyNonce(o);
     var sig = o.sig;
+    var shifted = false;
     if (typeof sig === 'string') {
-      if (sig.charAt(0) === '1') sig = sig.slice(1);
+      // 真机验证（2026-12-08，本地 WASM oracle 双探针）：
+      // x-signature 带 '1' 前缀时，去掉 '1' 再 base64 解码、经 sigToCt 移位才得到密文；
+      // 不带 '1' 时（真机 48 字符签名），base64 解码后就是密文原样，不移位。
+      if (sig.charAt(0) === '1') { sig = sig.slice(1); shifted = true; }
       sig = base64Decode(sig);
     }
-    var pt1 = aesGcmDecrypt(d.AES, d.nonce, sigToCt(sig));
+    var ct = shifted ? sigToCt(sig) : sig;
+    var pt1;
+    try { pt1 = aesGcmDecrypt(d.AES, d.nonce, ct); } catch (e) { throw new Error('stage1: ' + (e && e.message ? e.message : e)); }
     var b2 = deriveBodyKey(o, pt1, d.hmac2Hex);
     var body = o.body;
     if (typeof body === 'string') {
       body = body.trim();
       if (body.charAt(0) === '"') { try { body = JSON.parse(body); } catch (e) {} }
     }
-    return aesGcmDecrypt(b2.key, b2.nonce, base64Decode(body));
+    var bodyBytes = base64Decode(body);
+    try { return aesGcmDecrypt(b2.key, b2.nonce, bodyBytes); } catch (e) { throw new Error('stage2: ' + (e && e.message ? e.message : e)); }
   }
 
   var INFO_BASE = 'https://' + HOST + '/api';
@@ -819,6 +825,25 @@
         } catch (e) { cb(null); }
       });
     } catch (e) { cb(null); }
+  }
+  // /task 签到响应的 result.points 是本次签到所得积分（不是总积分）。
+  // 响应同样是两段加密，用相对路径 /api/task + POST 解。任何一步失败返回 null，
+  // 调用方只当没有今日积分，不影响签到与总积分显示。
+  function decryptTaskPoints(response, data, auth, ua, headerTs) {
+    try {
+      var sig = headerValue(response.headers, 'x-signature');
+      if (!sig || !data) return null;
+      var pt = decryptResponse({ host: HOST, url: '/api/task', method: 'POST', ua: ua, auth: auth, ts: headerTs, sig: sig, body: data });
+      var obj = JSON.parse(utf8Decode(pt));
+      var pts = obj && obj.result ? obj.result.points : undefined;
+      return (typeof pts === 'number') ? pts : null;
+    } catch (e) { return null; }
+  }
+  function readTodayPoints() {
+    var today = beijingDate(Date.now());
+    if (($persistentStore.read(STORE_TODAY_POINTS_DATE) || '') !== today) return null;
+    var v = parseInt($persistentStore.read(STORE_TODAY_POINTS) || '', 10);
+    return isNaN(v) ? null : v;
   }
   function postWithPoints(baseLine, auth, cf, ua, elapsed) {
     fetchPoints(auth, cf, ua, function (points) {
@@ -875,6 +900,8 @@
   var STORE_UA = 'iios.club.user_agent';
   var STORE_COOKIE = 'iios.club.cookie';
   var STORE_POINTS = 'iios.club.total_points';
+  var STORE_TODAY_POINTS = 'iios.club.today_points';
+  var STORE_TODAY_POINTS_DATE = 'iios.club.today_points_date';
 
   function headerValue(headers, name) {
     if (!headers) return '';
@@ -997,10 +1024,21 @@
         var status = response ? response.status : 0;
         if (status >= 200 && status < 300) {
           var s1 = recordSuccessDay();
-          postWithPoints('签到成功 | 连续 ' + s1 + ' 天', auth, cf, ua, elapsed);
+          var e1 = decryptTaskPoints(response, data, auth, ua, headerTs);
+          if (typeof e1 === 'number') {
+            $persistentStore.write(String(e1), STORE_TODAY_POINTS);
+            $persistentStore.write(beijingDate(Date.now()), STORE_TODAY_POINTS_DATE);
+          } else { e1 = readTodayPoints(); }
+          var line1 = '签到成功 | 连续 ' + s1 + ' 天';
+          if (typeof e1 === 'number') line1 += ' | 今日 +' + e1;
+          postWithPoints(line1, auth, cf, ua, elapsed);
         } else if (status === 412) {
           var s2 = recordSuccessDay();
-          postWithPoints('今日已签 | 连续 ' + s2 + ' 天', auth, cf, ua, elapsed);
+          var e2 = decryptTaskPoints(response, data, auth, ua, headerTs);
+          if (typeof e2 !== 'number') e2 = readTodayPoints();
+          var line2 = '今日已签 | 连续 ' + s2 + ' 天';
+          if (typeof e2 === 'number') line2 += ' | 今日 +' + e2;
+          postWithPoints(line2, auth, cf, ua, elapsed);
         } else {
           $notification.post('iios.Club', '状态码 ' + status, '签到可能失败，请检查 TOKEN / CF_CLEARANCE');
           console.log('🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
