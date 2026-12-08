@@ -914,7 +914,9 @@
     if (changed && $persistentStore.read(STORE_TOKEN) && $persistentStore.read(STORE_CF)) {
       $notification.post('iios.Club', '凭证已更新', 'TOKEN ' + mask($persistentStore.read(STORE_TOKEN) || '') + '\nCF ' + mask($persistentStore.read(STORE_CF) || ''));
     }
-    $done({});
+    // 注意：改了 headers 必须经 $done({headers}) 发出去，只改 $request.headers
+    // 再调 $done({}) 等于原样放行，改动根本到不了服务器（这就是之前还回 br 的原因）。
+    $done({headers: headers});
   }
 
   function mask(v) {
