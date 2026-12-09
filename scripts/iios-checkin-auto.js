@@ -1034,14 +1034,28 @@
           if (typeof e1 === 'number') {
             $persistentStore.write(String(e1), STORE_TODAY_POINTS);
             $persistentStore.write(beijingDate(Date.now()), STORE_TODAY_POINTS_DATE);
-          } else { e1 = readTodayPoints(); }
+          } else {
+            e1 = readTodayPoints();
+            if (typeof e1 !== 'number') {
+              e1 = 1;
+              $persistentStore.write('1', STORE_TODAY_POINTS);
+              $persistentStore.write(beijingDate(Date.now()), STORE_TODAY_POINTS_DATE);
+            }
+          }
           var line1 = '今日已签 | 连续 ' + s1 + ' 天';
           if (typeof e1 === 'number') line1 += ' | 今日 +' + e1;
           postWithPoints(line1, e1, auth, cf, ua, elapsed);
         } else if (status === 412) {
           var s2 = recordSuccessDay();
           var e2 = decryptTaskPoints(response, data, auth, ua, headerTs);
-          if (typeof e2 !== 'number') e2 = readTodayPoints();
+          if (typeof e2 !== 'number') {
+            e2 = readTodayPoints();
+            if (typeof e2 !== 'number') {
+              e2 = 1;
+              $persistentStore.write('1', STORE_TODAY_POINTS);
+              $persistentStore.write(beijingDate(Date.now()), STORE_TODAY_POINTS_DATE);
+            }
+          }
           var line2 = '今日已签 | 连续 ' + s2 + ' 天';
           if (typeof e2 === 'number') line2 += ' | 今日 +' + e2;
           postWithPoints(line2, e2, auth, cf, ua, elapsed);
