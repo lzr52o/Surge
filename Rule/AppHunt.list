@@ -1,5 +1,5 @@
 # AppHunt 分流规则
 # 适用：Surge（订阅规则集时策略选代理节点）
 # 用法：在 Surge 配置 [Rule] 里加一行：
-# RULE-SET,https://raw.githubusercontent.com/lzr52o/Surge/refs/heads/main/Rule/AppHunt.list,PROXY
+# RULE-SET,https://raw.githubusercontent.com/lzr52o/Surge/master/Rule/AppHunt.list,PROXY
 DOMAIN-SUFFIX,apphunt.app
