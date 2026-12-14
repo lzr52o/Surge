@@ -1,7 +1,7 @@
 #!name=微博增强助手
 #!desc=全面自定义你的微博
 #!category=Echo
-#!date=2026-12-14 16:43:00
+#!date=2026-12-14 16:52:00
 
 [Rule]
 DOMAIN,sdkapp.uve.weibo.com,DIRECT
@@ -27,36 +27,13 @@ DOMAIN-SUFFIX,api.touch-moblie.com,REJECT
 ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/ad\/weibointl\? - reject-dict
 
 [Script]
-weibo_settings=type=http-request,pattern=^https://api\.weibo\.cn/__qx_weibo_settings__/(?:api/config)?(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
-weibo_settings_save=type=http-request,pattern=^https://api\.weibo\.cn/__qx_weibo_settings__/api/(?:save|reset)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
-weibo_1=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_2=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/groups\/allgroups\/v\d,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_3=type=http-response,pattern=^https?:\/\/boot.*weibo\.com\/v\d\/ad\/preload,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_4=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/\w{5}\/(statuses_unread_hot_timeline|timeline),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_5=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/video\/tiny_stream_mid_detail,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_6=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/\w{5}\/cardlist,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_7=type=http-response,pattern=^https://api.weibo.cn/2/!/client/light_skin,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_8=type=http-response,pattern=^https://new.vip.weibo.cn/littleskin/preview,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_9=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/(searchall|page\?|0flowpage),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_10=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses/(unread_)?friends(/|_)timeline,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_11=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/groups/timeline,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_12=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses/(container_timeline|unread_hot_timeline|extend|video_mixtimeline|unread_topic_timeline),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_13=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/profile/(me|container_timeline),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_14=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/video/(community_tab|remind_info|tiny_stream_video_list),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_15=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/search/(finder|container_timeline|container_discover),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_16=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/(checkin/show|\!/live/media_homelist|container/get_item),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_17=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/cardlist,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_18=type=http-response,pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php.a.open_app,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_19=type=http-response,pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*a.get_searching_info,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_search_info.json,script-update-interval=86400
-weibo_20=type=http-response,pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*feed.a.search_topic,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_search_topic.json,script-update-interval=86400
-weibo_21=type=http-response,pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*get_coopen_ads,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_22=type=http-response,pattern=^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua),requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_23=type=http-response,pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*a.trends,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_24=type=http-response,pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php.a.user_center,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_25=type=http-response,pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php.a.search_topic,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_26=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/messageflow\/notice,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_27=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/flowlist,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_28=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/flowpage,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
+weibo_json=type=http-request,pattern=^https://api\.weibo\.cn/__qx_weibo_settings__/(?:api/config)?(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
+weibo_json_2=type=http-request,pattern=^https://api\.weibo\.cn/__qx_weibo_settings__/api/(?:save|reset)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
+weibo_json_3=type=http-response,pattern=^https?://api\.weibo\.cn(?:/2/statuses/container_timeline_hot|/2/statuses/container_positive|/2/guest/container_timeline_hot|/2/statuses/container_timeline_unread|/2/statuses/container_timeline|/2/live/media_homelist|/2/remind/hometab_dot|/2/remind/unread_count|/2/statuses/container_detail_comment|/2/statuses/container_detail_forward|/2/statuses/variety|/2/comments/build_comments|/2/search/finder|/2/search/container_timeline|/2/search/container_discover|/2/!/was/finder/searchbarchange|/2/cardlist|/2/flowlist|/2/messageflow/notice|/2/flowpage|/2/searchall|/2/profile/me|/2/profile/container_timeline|/2/video/flow_stream|/2/video/flow_stream_cache|/2/push/daily|/2/push/active|/2/push/info|/2/guest/push_active|/2/groups/allgroups/v2|/2/client/abserver_list|/2/checkin/show|/2/video/remind_info|/2/video/home_channels)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
+weibo_json_4=type=http-response,pattern=^https?://bootpreload\.uve\.weibo\.com(?:/v2/ad/preload)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
+weibo_json_5=type=http-response,pattern=^https?://bootrealtime\.uve\.weibo\.com(?:/v3/ad/realtime)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
+weibo_json_6=type=http-response,pattern=^https?://wbapp\.uve\.weibo\.com(?:/wbapplua/wbpullad\.lua)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
+weibo_detail=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% api.weibo.cn, api.weibo.com, *.api.weibo.cn, *.api.weibo.com, mapi.weibo.cn, mapi.weibo.com, *.uve.weibo.com, new.vip.weibo.cn, boot.biz.weibo.com
+hostname = %APPEND% api.weibo.cn, api.weibo.com, *.api.weibo.cn, *.api.weibo.com, mapi.weibo.cn, mapi.weibo.com, *.uve.weibo.com, new.vip.weibo.cn, boot.biz.weibo.com, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, wbapp.uve.weibo.com
