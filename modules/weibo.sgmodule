@@ -1,7 +1,7 @@
 #!name=微博增强助手
 #!desc=全面自定义你的微博
 #!category=Echo
-#!date=2026-12-14 16:59:00
+#!date=2026-12-14 17:03:00
 
 [Rule]
 DOMAIN,sdkapp.uve.weibo.com,DIRECT
@@ -42,6 +42,14 @@ weibo_comments=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/commen
 weibo_page=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/page,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
 weibo_get_item=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/container\/get_item,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
 weibo_cardlist=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/cardlist,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
+
+weibo_clean_detail=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
+weibo_clean_extend=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/extend,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
+weibo_clean_comment=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail_comment,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
+weibo_clean_comments=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/comments\/build_comments,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
+weibo_clean_page=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/page,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
+weibo_clean_get_item=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/container\/get_item,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
+weibo_clean_cardlist=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/cardlist,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
 
 [MITM]
 hostname = %APPEND% api.weibo.cn, api.weibo.com, *.api.weibo.cn, *.api.weibo.com, mapi.weibo.cn, mapi.weibo.com, *.uve.weibo.com, new.vip.weibo.cn, boot.biz.weibo.com, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, wbapp.uve.weibo.com
