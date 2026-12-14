@@ -1,11 +1,12 @@
 #!name=微博增强助手
 #!desc=全面自定义你的微博
 #!category=Echo
-#!date=2026-12-14 16:25:00
+#!date=2026-12-14 16:26:00
 
 [Rule]
 DOMAIN,sdkapp.uve.weibo.com,DIRECT
 DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN-SUFFIX,api.touch-moblie.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_positive - reject-200
