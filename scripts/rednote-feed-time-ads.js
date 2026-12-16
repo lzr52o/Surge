@@ -18,6 +18,23 @@ try {
   $done({ body });
 }
 
+
+// 临时诊断：把首页请求参数名和响应字段名发通知，只发参数名不发令牌值
+try {
+  const nowTs = Date.now();
+  const last = Number($persistentStore.read('rednote_diag_ts') || 0);
+  if (nowTs - last > 60000) {
+    $persistentStore.write(String(nowTs), 'rednote_diag_ts');
+    const u = String($request.url || '');
+    const path = u.split('?')[0];
+    const qs = u.split('?')[1] || '';
+    const keys = qs ? qs.split('&').map(s => s.split('=')[0]).join(',') : '(无参数)';
+    const respKeys = obj && typeof obj === 'object' ? Object.keys(obj).join(',') : '';
+    const dataLen = Array.isArray(obj?.data) ? obj.data.length : -1;
+    $notification.post('小红书首页请求诊断', path, '参数名: ' + keys + ' | 响应字段: ' + respKeys + ' | data条数: ' + dataLen);
+  }
+} catch (e) {}
+
 const now = new Date();
 const thisYear = now.getFullYear();
 
