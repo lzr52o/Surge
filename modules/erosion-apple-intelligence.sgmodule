@@ -1,0 +1,45 @@
+#!name=Erosion 国行 Apple 智能与来电询问分流
+#!desc=由 Erosion 生成：保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、区域定位校验与视觉智能置顶分流至美国节点。
+#!category=Echo
+
+[General]
+skip-proxy = %APPEND% guzzoni.apple.com
+always-real-ip = %APPEND% guzzoni.apple.com, *.guzzoni.apple.com, *.siri.apple.com
+
+[Rule]
+# 1. 国行 Siri 语音主网关与普通话来电询问必须真实 IP 直连（严禁走代理）
+DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+DOMAIN-SUFFIX,siri.apple.com,DIRECT
+DOMAIN,dejavu.apple.com,DIRECT
+DOMAIN,sequoia.apple.com,DIRECT
+DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+
+# 2. Apple Intelligence 区域定位校验、PCC 隐私计算中继与匿名令牌签发（请使用支持 UDP/QUIC 的低并发干净美区节点）
+DOMAIN,gspe1-ssl.ls.apple.com,美国节点
+DOMAIN,api-siri-prod.apple.com,美国节点
+DOMAIN-SUFFIX,issuer.apple.com,美国节点
+DOMAIN-SUFFIX,ropes.apple.com,美国节点
+DOMAIN,mask-api.icloud.com,美国节点
+DOMAIN,mask.icloud.com,美国节点
+DOMAIN,mask-h2.icloud.com,美国节点
+DOMAIN-SUFFIX,app.apple.com,美国节点
+DOMAIN-SUFFIX,apple-relay.apple.com,美国节点
+DOMAIN-SUFFIX,apple-relay.cloudflare.com,美国节点
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com,美国节点
+DOMAIN-SUFFIX,apple-relay.akamaized.net,美国节点
+DOMAIN-SUFFIX,cp4.cloudflare.com,美国节点
+
+# 3. Siri ChatGPT 扩展与视觉智能（提问 + Google 识图）
+DOMAIN-SUFFIX,openai.com,美国节点
+DOMAIN-SUFFIX,chatgpt.com,美国节点
+DOMAIN-SUFFIX,sora.com,美国节点
+DOMAIN-SUFFIX,oaistatic.com,美国节点
+DOMAIN-SUFFIX,oaiusercontent.com,美国节点
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,美国节点
+DOMAIN,lens.google.com,美国节点
+DOMAIN-SUFFIX,gemini.google.com,美国节点
+DOMAIN,gemini.gstatic.com,美国节点
+DOMAIN,generativelanguage.googleapis.com,美国节点
+DOMAIN-SUFFIX,anthropic.com,美国节点
+DOMAIN-SUFFIX,claude.ai,美国节点
+DOMAIN-SUFFIX,claudeusercontent.com,美国节点
