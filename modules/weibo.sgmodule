@@ -1,7 +1,7 @@
 #!name=微博增强助手
 #!desc=全面自定义你的微博
 #!category=Echo
-#!date=2026-12-14 18:02:00
+#!date=2026-12-17 19:10:00
 
 [Rule]
 DOMAIN,sdkapp.uve.weibo.com,DIRECT
@@ -33,19 +33,12 @@ weibo_json_3=type=http-response,pattern=^https?://api\.weibo\.cn(?:/2/statuses/c
 weibo_json_4=type=http-response,pattern=^https?://bootpreload\.uve\.weibo\.com(?:/v2/ad/preload)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
 weibo_json_5=type=http-response,pattern=^https?://bootrealtime\.uve\.weibo\.com(?:/v3/ad/realtime)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
 weibo_json_6=type=http-response,pattern=^https?://wbapp\.uve\.weibo\.com(?:/wbapplua/wbpullad\.lua)(?=[?#]|$),requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo_json.js,script-update-interval=0
-weibo_detail=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
 
-weibo_extend=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/extend,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_detail_comment=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail_comment,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_detail_forward=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail_forward,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_comments=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/comments\/build_comments,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_page=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/page,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_get_item=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/container\/get_item,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
-weibo_cardlist=type=http-response,pattern=^https?:\/\/api\.weibo\.cn\/\d\/cardlist,requires-body=true,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js,script-update-interval=86400
 
 weibo_clean_detail=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses\/container_detail,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
 weibo_clean_extend=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses\/extend,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
 weibo_clean_comment=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses\/container_detail_comment,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
+weibo_clean_forward=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses\/container_detail_forward,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
 weibo_clean_comments=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/comments\/build_comments,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
 weibo_clean_page=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/page,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0
 weibo_clean_get_item=type=http-response,pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/container\/get_item,requires-body=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/weibo-detail-ad.js,script-update-interval=0

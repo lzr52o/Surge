@@ -17,6 +17,9 @@
     var idStr = String(o.itemid || o.item_id || o.card_id || '');
     if (/(^|[_-])ad([_-]|$)/i.test(idStr)) return true;
     if (o.card_type && /ad/i.test(String(o.card_type))) return true;
+    if (o.mblog && isAdItem(o.mblog)) return true;
+    if (o.status && isAdItem(o.status)) return true;
+    if (o.data && typeof o.data === 'object' && !Array.isArray(o.data) && isAdItem(o.data)) return true;
     var scheme = String(o.scheme || o.url || o.link || '');
     if (/promotion|advert/i.test(scheme)) return true;
     return false;
