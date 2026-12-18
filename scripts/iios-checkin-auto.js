@@ -859,7 +859,7 @@
       saved = newTotal;
     }
     if (!isNaN(saved)) line += ' | 总积分 ' + saved;
-    $notification.post('iios.Club 签到', line, '');
+    $notification.post('iios.Club 签到', '', line);
     console.log('\n📣 系统通知:\niios.Club 签到\n\n' + line + '\n{}');
     console.log('\n🚩 执行结束！\n⏱ ' + elapsed + ' 秒');
     $done({});
