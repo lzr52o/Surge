@@ -3806,6 +3806,7 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 # 一刻相册
 (?i)^https:\/\/pan\.baidu\.com\/act\/api\/conf\?.*conf_key= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/youai\/material\/v1\/getbynavid\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/pan\.baidu\.com\/act\/[^\/]+\/(bchannel|welfare)\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # 一甜相机
 (?i)^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v4\/op\/actPositions\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
