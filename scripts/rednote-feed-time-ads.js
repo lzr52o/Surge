@@ -19,21 +19,6 @@ try {
 }
 
 
-// 临时诊断：把首页请求参数名和响应字段名发通知，只发参数名不发令牌值
-try {
-  const nowTs = Date.now();
-  const last = Number($persistentStore.read('rednote_diag_ts') || 0);
-  if (nowTs - last > 60000) {
-    $persistentStore.write(String(nowTs), 'rednote_diag_ts');
-    const u = String($request.url || '');
-    const path = u.split('?')[0];
-    const qs = u.split('?')[1] || '';
-    const keys = qs ? qs.split('&').map(s => s.split('=')[0]).join(',') : '(无参数)';
-    const respKeys = obj && typeof obj === 'object' ? Object.keys(obj).join(',') : '';
-    const dataLen = Array.isArray(obj?.data) ? obj.data.length : -1;
-    $notification.post('小红书首页请求诊断', path, '参数名: ' + keys + ' | 响应字段: ' + respKeys + ' | data条数: ' + dataLen);
-  }
-} catch (e) {}
 
 const now = new Date();
 const thisYear = now.getFullYear();
@@ -91,21 +76,53 @@ function processItem(item) {
   }
 }
 
-if (Array.isArray(obj?.data)) {
-  const showVideo = String(typeof $argument !== 'undefined' && $argument ? $argument['显示视频'] : '0') === '1';
+const showVideo = String(typeof $argument !== 'undefined' && $argument ? $argument['显示视频'] : '0') === '1';
+
+function filterData(data) {
   const kept = [];
-  for (const item of obj.data) {
+  const seen = new Set();
+  for (const item of data) {
     if (isHomefeedAd(item)) continue;
     if (!showVideo && isVideoNote(item)) continue;
-    if (item?.related_ques) {
-      delete item.related_ques;
+    const id = item?.id || item?.note?.id;
+    if (id) {
+      if (seen.has(id)) continue;
+      seen.add(id);
     }
+    if (item?.related_ques) delete item.related_ques;
     kept.push(item);
   }
-  obj.data = kept;
-  for (const item of obj.data) {
-    processItem(item);
-  }
+  return kept;
 }
 
-$done({ body: JSON.stringify(obj) });
+function finish() {
+  for (const item of obj.data) processItem(item);
+  $done({ body: JSON.stringify(obj) });
+}
+
+if (Array.isArray(obj?.data)) {
+  obj.data = filterData(obj.data);
+  // 只留图文时一页常剩几条，瀑布流填不满：同请求把 num 放大再拉一次补齐，失败就用原来的
+  if (!showVideo && obj.data.length < 10 && typeof $httpClient !== 'undefined' && $request?.url) {
+    const url = String($request.url).replace(/([?&]num=)\d+/, '$150');
+    const headers = Object.assign({}, $request.headers || {});
+    delete headers['Content-Length'];
+    delete headers['content-length'];
+    $httpClient.get({ url, headers }, (err, resp, data) => {
+      try {
+        if (!err && data) {
+          const more = JSON.parse(data);
+          if (Array.isArray(more?.data) && more.data.length) {
+            const merged = filterData(more.data);
+            if (merged.length > obj.data.length) obj.data = merged;
+          }
+        }
+      } catch (e) {}
+      finish();
+    });
+  } else {
+    finish();
+  }
+} else {
+  $done({ body });
+}
