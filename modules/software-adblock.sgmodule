@@ -2756,8 +2756,6 @@ http-response-jq (?i)^https:\/\/personal-center\.yy\.com\/personalCenter\/list\?
 # YY语音
 http-response-jq (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/postsquare\/college\/page\/tabsV3\? '.data.tabList |= map(select(.code == "post" or .code == "teamup" or .code == "college" or .code == "aiSecretRoom"))'
 # 一刻相册
-http-response-jq (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? 'delpaths([["data","service","config","advertisement"]])'
-http-response-jq (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? 'delpaths([["data","service","config","youa"]])'
 # 一甜相机
 http-response-jq (?i)^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\? 'delpaths([["data","shouldUseLMAdFirst"]])'
 http-response-jq (?i)^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\? 'delpaths([["data","incentiveCfgList"]])'
@@ -3806,6 +3804,7 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 # 一刻相册
 (?i)^https:\/\/pan\.baidu\.com\/act\/api\/conf\?.*conf_key= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/youai\/material\/v1\/getbynavid\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/yike\/vip\/order\/payplan\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/youai\/membership\/product\/v1\/feature\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/youai\/support\/v1\/config\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
