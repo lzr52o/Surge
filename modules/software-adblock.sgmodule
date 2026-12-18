@@ -1202,6 +1202,8 @@ DOMAIN-SUFFIX,alipayobjects.com,DIRECT
 # ======= other ======= #
 
 [Body Rewrite]
+http-response-jq ^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? 'delpaths([["data","service","config","advertisement"]])'
+http-response-jq ^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? 'delpaths([["data","service","config","youa"]])'
 # ======= 0 ======= #
 # 5EPlay
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","startup_ad_switch"]])'
@@ -3804,7 +3806,6 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 # 一刻相册
 (?i)^https:\/\/pan\.baidu\.com\/act\/api\/conf\?.*conf_key= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/youai\/material\/v1\/getbynavid\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/yike\/vip\/order\/payplan\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/youai\/membership\/product\/v1\/feature\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/youai\/support\/v1\/config\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
