@@ -333,10 +333,10 @@ async function loginConfirm(auth_code) {
 					$.msg("- 二维码已失效")
 					return false
 				case 86039:
-					$.msg("- 二维码尚未确认")
+					$.log("- 二维码尚未确认")
 					return false
 				case 86090:
-					$.msg("- 二维码已扫码未确认")
+					$.log("- 二维码已扫码未确认")
 					return false
 				default:
 					return false
