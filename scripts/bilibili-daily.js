@@ -145,7 +145,7 @@ const baseHeaders = {
 	.finally(() => $.done())
 
 async function getCookie() {
-	if (config.cookie && await me()) return $.log("- cookie有效,跳过扫码")
+	await me(); if (config._meOk) return $.log("- cookie有效,跳过扫码")
 	const qrCode = await getQrcode()
 	if (qrCode === "0") return $.msg($.name, "- 获取二维码失败！")
 	await $.wait(10000)
@@ -1078,6 +1078,7 @@ async function me() {
 				return false
 			} else {
 				$.log("- 🎉cookie有效任务即将开始🎉")
+				config._meOk = true
 				config.user = body?.data
 				config.user.num = check("user") ? 1 : (config.user.num || 0) + 1
 				$.setItem($.name + "_daily_bonus", $.toStr(config))
