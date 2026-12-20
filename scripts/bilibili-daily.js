@@ -145,6 +145,7 @@ const baseHeaders = {
 	.finally(() => $.done())
 
 async function getCookie() {
+	if (config.cookie && await me()) return $.log("- cookie有效,跳过扫码")
 	const qrCode = await getQrcode()
 	if (qrCode === "0") return $.msg($.name, "- 获取二维码失败！")
 	await $.wait(10000)
