@@ -1,0 +1,14 @@
+#!name=V2EX 签到
+#!desc=每日领取铜币 · Cookie 自动抓取
+#!author=凉心
+#!category=Echo
+#!date=2026-12-20 18:52:00
+#!arguments=CronExp:10 0 * * *,User:.*
+#!arguments-desc=CronExp:签到时间 (Cron)\n\nUser:用户名\n填写用户名后仅个人主页触发Cookie抓取
+
+[Script]
+V2EX抓Cookie=type=http-request,pattern=^https?:\/\/www\.v2ex\.com\/member\/{{{User}}},requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/52Lxcloud/ScriptKit/main/Scripts/v2ex.js,script-update-interval=0
+V2EX签到=type=cron,cronexp="{{{CronExp}}}",wake-system=1,timeout=60,script-path=https://raw.githubusercontent.com/52Lxcloud/ScriptKit/main/Scripts/v2ex.js,script-update-interval=0
+
+[MITM]
+hostname = %APPEND% www.v2ex.com
