@@ -21,7 +21,7 @@ B站每日任务 = type=cron,cronexp=30 7 * * *,script-path=https://raw.githubus
 
 {{{bigPoint}}} = type=cron,cronexp=41 7 * * *,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/bilibili-daily.js,script-update-interval=0,wake-system=1,timeout=15
 
-{{{script_QrCode}}} = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/(resource\/fingerprint|v2\/account\/myinfo|v2\/account\/mine|resource\/show\/tab|v2\/feed\/index),script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/bilibili-daily.js,script-update-interval=0,requires-body=0,timeout=240
+{{{script_QrCode}}} = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\?,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/bilibili-daily.js,script-update-interval=0,requires-body=0,timeout=240
 
 {{{script_APP}}} = type=http-request,pattern=^https?:\/\/app\.bilibili\.com\/x\/(resource\/fingerprint|v2\/account\/myinfo|v2\/account\/mine|resource\/show\/tab|v2\/feed\/index),script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/bilibili-daily.js,script-update-interval=0,requires-body=0
 
