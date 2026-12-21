@@ -1,5 +1,5 @@
-#!name=黄豆短剧VIP解锁
-#!desc=VIP解锁 + 去广告 + 完整播放（浏览器直接观看）
+#!name=黄豆短剧VIP
+#!desc=VIP + 去广告 + 完整播放（浏览器直接观看）
 #!author=Yu9191 Rewrite
 #!homepage=https://huangdouduanju.pages.dev
 #!category=18+
