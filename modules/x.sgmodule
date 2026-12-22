@@ -1,7 +1,7 @@
 #!name=X去广告画质增强
 #!desc=X客户端去广告+图片最高画质+视频连接优化
 #!category=Echo
-#!date=2026-12-23 00:21:00
+#!date=2026-12-23 00:34:00
 #!arguments=Policy:美国节点
 
 # ============================================
@@ -160,4 +160,4 @@ IP-CIDR,209.237.192.0/19,{{{Policy}}},no-resolve
 X去广告 = type=http-response,pattern=^https?:\/\/(api\.)?(x|twitter)\.com\/.*(graphql|timeline),requires-body=1,script-update-interval=0,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/x-ads.js
 
 [MITM]
-hostname = %APPEND% api.x.com, x.com
+hostname = %APPEND% api.x.com, x.com, pbs.twimg.com
