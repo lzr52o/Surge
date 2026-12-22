@@ -1,7 +1,7 @@
 #!name=X去广告画质增强
 #!desc=X客户端去广告+图片最高画质+视频连接优化
 #!category=Echo
-#!date=2026-12-23 00:16:00
+#!date=2026-12-23 00:17:00
 #!arguments=Policy:美国节点
 
 # ============================================
@@ -55,6 +55,13 @@ tcp-fast-open = true
 ^https?://pbs\.twimg\.com/emoji/([^?]+)\?(.*)name=(small|medium|large)(.*)$ https://pbs.twimg.com/emoji/$1?$2name=orig$4 header
 
 [Rule]
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+DOMAIN-SUFFIX,p.twitter.com,REJECT
+DOMAIN-SUFFIX,scribe.twitter.com,REJECT
+DOMAIN-SUFFIX,syndication.twitter.com,REJECT
+DOMAIN-SUFFIX,syndication-o.twitter.com,REJECT
+DOMAIN-SUFFIX,urls.api.twitter.com,REJECT
+
 # ===== Twitter/X主域名 =====
 DOMAIN-SUFFIX,twitter.com,{{{Policy}}}
 DOMAIN-SUFFIX,x.com,{{{Policy}}}
