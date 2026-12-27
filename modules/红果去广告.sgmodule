@@ -15,3 +15,8 @@ DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
 # 广告素材图 / 广告视频
 DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
 DOMAIN-KEYWORD,-ad.qznovelvod.com,REJECT
+# 抖音直播插播（红果内无直播功能，整域拦）
+DOMAIN-SUFFIX,webcast.amemv.com,REJECT
+DOMAIN-SUFFIX,webcast.douyin.com,REJECT
+DOMAIN,live.douyin.com,REJECT
+DOMAIN-KEYWORD,webcast-normal,REJECT
