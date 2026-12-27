@@ -1,7 +1,7 @@
 #!name=软件去广告合集
 #!desc=常用软件去广告合集
 #!category=Echo
-#!date=2026-12-27 20:27:00
+#!date=2026-12-27 23:02:00
 #!tag = 广告拦截模块
 #!arguments=百度贴吧_per_filter_video_thread:"true",IT之家_removePinnedArticles:false,IT之家_removeAllBanners:false,Spotify_tab:false,Spotify_useractivity:true,网易云音乐_MY:false,网易云音乐_DT:false,网易云音乐_FX:false,网易云音乐_PRGG:false,网易云音乐_PRRK:false,网易云音乐_PRDRD:false,网易云音乐_PRSCVPT:false,网易云音乐_PRST:false,网易云音乐_PRRR:false,网易云音乐_HMPR:false,网易云音乐_PRMST:false,网易云音乐_PRCN:false
 #!arguments-desc=百度贴吧_per_filter_video_thread: 拦截推荐页面视频帖\n此项决定是否拦截首页推荐标签下的视频帖\n可选值: true, false\n\nIT之家_removePinnedArticles: 移除置顶文章\n启用后将移除置顶文章\n可选值: false, true\n\nIT之家_removeAllBanners: 移除全部横幅\n启用后将移除全部横幅\n可选值: false, true\n\nSpotify_tab: 移除底栏创建按钮\n此开关控制是否移除底栏创建按钮\n可选值: false, true\n\nSpotify_useractivity: 启用Apple设备接力\n此开关控制是否使用Apple设备接力\n可选值: true, false\n\n网易云音乐_MY: [隐藏底栏]漫游标签\n可选值: false, true\n\n网易云音乐_DT: [隐藏底部]笔记标签\n可选值: false, true\n\n网易云音乐_FX: [隐藏底部]发现标签\n可选值: false, true\n\n网易云音乐_PRGG: [隐藏首页]问候语\n可选值: false, true\n\n网易云音乐_PRRK: [隐藏首页]排行榜\n可选值: false, true\n\n网易云音乐_PRDRD: [隐藏首页]每日推荐\n可选值: false, true\n\n网易云音乐_PRSCVPT: [隐藏首页]推荐歌单\n可选值: false, true\n\n网易云音乐_PRST: [隐藏首页]最近常听\n可选值: false, true\n\n网易云音乐_PRRR: [隐藏首页]雷达歌单\n可选值: false, true\n\n网易云音乐_HMPR: [隐藏首页]音乐合伙人\n可选值: false, true\n\n网易云音乐_PRMST: [隐藏首页]推荐专属歌单\n可选值: false, true\n\n网易云音乐_PRCN: [隐藏首页]你的专属歌单\n可选值: false, true
@@ -4177,7 +4177,6 @@ Uki = type=http-response, pattern=(?i)^https:\/\/api\.chenlongtech\.cn\/v1\/post
 小红书 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\?, script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
 小红书 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/interaction\/comment\/video\/download|v5\/note\/comment\/list), script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
 小红书 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/note\/feed|v3\/note\/videofeed), script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
-小红书 = type=http-response, pattern=(?i)^https:\/\/(?:edith|rec)\.xiaohongshu\.com\/api\/sns\/v6\/homefeed\?, script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
 小红书 = type=http-response, pattern=(?i)^https:\/\/(?:edith|so)\.xiaohongshu\.com\/api\/sns\/v10\/search\/notes\?, script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
 小红书 = type=http-response, pattern=(?i)^https:\/\/(?:edith|rec|www)\.xiaohongshu\.com\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save), script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
 # 小象超市
