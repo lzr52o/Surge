@@ -1,0 +1,17 @@
+#!name=红果去广告
+#!desc=红果短剧去广告
+#!category=Echo
+#!date=2026-12-27 13:23:00
+
+[Rule]
+# 穿山甲广告 SDK（播放插播/开屏共用入口）
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+# 字节广告接口（含 -lf 变体）
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
+# 广告素材图 / 广告视频
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-KEYWORD,-ad.qznovelvod.com,REJECT
