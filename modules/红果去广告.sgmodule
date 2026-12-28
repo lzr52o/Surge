@@ -1,22 +1,22 @@
 #!name=红果去广告
 #!desc=红果短剧去广告
 #!category=Echo
-#!date=2026-12-27 13:23:00
+#!date=2026-12-28 15:13:00
 
 [Rule]
 # 穿山甲广告 SDK（播放插播/开屏共用入口）
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-DROP
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT-DROP
 # 字节广告接口（含 -lf 变体）
-DOMAIN,ads3-normal.zijieapi.com,REJECT
-DOMAIN,ads5-normal.zijieapi.com,REJECT
-DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
-DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads3-normal.zijieapi.com,REJECT-DROP
+DOMAIN,ads5-normal.zijieapi.com,REJECT-DROP
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT-DROP
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT-DROP
 # 广告素材图 / 广告视频
-DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
-DOMAIN-KEYWORD,-ad.qznovelvod.com,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT-DROP
+DOMAIN-KEYWORD,-ad.qznovelvod.com,REJECT-DROP
 # 抖音直播插播（红果内无直播功能，整域拦）
-DOMAIN-SUFFIX,webcast.amemv.com,REJECT
-DOMAIN-SUFFIX,webcast.douyin.com,REJECT
-DOMAIN,live.douyin.com,REJECT
-DOMAIN-KEYWORD,webcast-normal,REJECT
+DOMAIN-SUFFIX,webcast.amemv.com,REJECT-DROP
+DOMAIN-SUFFIX,webcast.douyin.com,REJECT-DROP
+DOMAIN,live.douyin.com,REJECT-DROP
+DOMAIN-KEYWORD,webcast-normal,REJECT-DROP
