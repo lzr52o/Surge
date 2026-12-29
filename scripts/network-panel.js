@@ -204,7 +204,7 @@ async function subscription() {
     if (land) lines.push('　IP ' + land.ip);
     if (landV6 && landV6 !== v6.primaryAddress) lines.push('　IPv6 ' + landV6);
     if (node) lines.push('　节点 ' + node);
-    lines.push('　策略 ' + chain.join(' → '));
+    lines.push('　策略 ' + chain.slice(0,-1).join(' → '));
     ifaceKeys.forEach(k => {
       const it = ifaces[k];
       lines.push('');
@@ -216,7 +216,7 @@ async function subscription() {
     lines.push('');
     if (sub) {
       lines.push('▸ ' + subName + '订阅');
-      if (subParts.length) lines.push('　' + subParts.join(' · '));
+      if (subParts.length) { lines.push('　' + subParts.slice(0,2).join(' · ')); if (subParts.length>2) lines.push('　' + subParts.slice(2).join(' · ')); }
       if (sub.fields['到期时间']) lines.push('　到期 ' + sub.fields['到期时间']);
     } else lines.push('　订阅 查询失败');
     lines.push('');

@@ -1,7 +1,7 @@
 #!name=网络看板
 #!desc=直连/落地/节点/策略/接口流量/订阅信息一卡看全
 #!category=Echo
-#!date=2026-12-29 17:52:00
+#!date=2026-12-29 17:54:00
 #!arguments=POLICY:全球加速,STYLE:2
 #!arguments-desc=POLICY:\n落地查询走的策略组\n\nSTYLE:\n1 精简对齐版 2 分段版
 
