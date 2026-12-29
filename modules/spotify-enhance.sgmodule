@@ -1,0 +1,21 @@
+#!name=Spotify增强
+#!desc=移除音频广告并恢复歌手列表正常展示，可选移除底栏创建按钮、关闭 Apple 设备接力；通过百度翻译 API 将非中文歌词汉化。
+#!category=Echo
+
+[Rule]
+AND,((DOMAIN,spclient.wg.spotify.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,gae2-spclient.spotify.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guc3-spclient.spotify.com),(PROTOCOL,QUIC)),REJECT
+
+[URL Rewrite]
+^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v1\/artist\/(.*)&platform=iphone https://spclient.wg.spotify.com/artistview/v1/artist/$1&platform=ipad header
+
+[Map Local]
+^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ data-type=base64 data="e30=" status-code=200 header="Content-Type:application/json"
+
+[Script]
+Spotify去广告 = type=http-response,pattern=^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service),requires-body=1,binary-body-mode=1,max-size=1048576,timeout=3,script-update-interval=86400,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/spotify-crack.js,argument="tab={{{tab}}}&useractivity={{{useractivity}}}"
+Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:spclient\.wg|gae2-spclient|guc3-spclient)\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/,requires-body=1,binary-body-mode=1,max-size=0,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/spotify-lyrics.js,argument="appid={{{appid}}}&securityKey={{{securityKey}}}"
+
+[MITM]
+hostname = %APPEND% *-spclient.spotify.com, spclient.wg.spotify.com, gae2-spclient.spotify.com, guc3-spclient.spotify.com

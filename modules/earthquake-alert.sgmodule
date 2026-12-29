@@ -1,0 +1,10 @@
+#!name=地震速报
+#!desc=中国地震台网速报提醒：按手动填写的位置与半径筛选地震事件，为新事件发送带系统声音的通知。这是震后速报，不是震前预警；脚本不能读取手机 GPS。
+#!category=Echo
+
+[Panel]
+地震速报 = title="地震速报",content="打开模块参数设置位置和筛选震级",style=info,script-name=地震速报(面板),update-interval=600
+
+[Script]
+地震速报(面板) = type=generic,engine=webview,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/earthquake-alert.js,script-update-interval=86400,argument="{{{最低震级}}}|{{{通知}}}|{{{位置}}}|{{{半径}}}|{{{播报}}}|panel",timeout=45
+地震速报(定时) = type=cron,engine=webview,cronexp="*/10 * * * *",wake-system=true,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/earthquake-alert.js,script-update-interval=86400,argument="{{{最低震级}}}|{{{通知}}}|{{{位置}}}|{{{半径}}}|{{{播报}}}|cron",timeout=45

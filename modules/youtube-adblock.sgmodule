@@ -1,0 +1,34 @@
+#!name=YouTube去广告
+#!desc=拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。
+#!category=Echo
+
+[Rule]
+# 拦截 QUIC，使 YouTube 接口回落 HTTPS/TCP 以便 MITM
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Header Rewrite]
+# 关闭 googlevideo 的 Alt-Svc，避免走 HTTP/3
+^https:\/\/(?:[\w-]+\.)*googlevideo\.com(?::443)?\/ header-replace Alt-Svc clear
+
+[Script]
+YT台词语言 = type=http-request,pattern=^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-request.js,script-update-interval=86400,argument="translation_enabled={{{translation_enabled}}}&translation_target={{{translation_target}}}"
+
+YT播放请求 = type=http-request,pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch|player\/ad_break)(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-request.js,script-update-interval=86400,argument="log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}&playback_region={{{playback_region}}}&background_playback={{{background_playback}}}"
+
+YT浏览请求 = type=http-request,pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:browse|next|search|reel\/reel_watch_sequence)(?:\?[^#]*)?$|^https:\/\/[\w-]+\.googlevideo\.com\/videoplayback\?[^#]*$|^https:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-request.js,script-update-interval=86400,argument="log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}&background_playback={{{background_playback}}}"
+
+YT日志事件 = type=http-request,pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-request.js,script-update-interval=86400,argument="log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}&playback_region={{{playback_region}}}"
+
+YT信息流响应 = type=http-response,pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:browse|next|search)(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-response.js,script-update-interval=86400,argument="log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}&hide_home_shorts={{{hide_home_shorts}}}"
+
+YT播放响应 = type=http-response,pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-response.js,script-update-interval=86400,argument="log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}&background_playback={{{background_playback}}}"
+
+YT媒体响应 = type=http-response,pattern=^https:\/\/[\w-]+\.googlevideo\.com\/(?:videoplayback|initplayback)(?:\?[^#]*)?$,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-response.js,script-update-interval=86400,argument="log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}"
+
+YT配置缓存 = type=http-response,pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,timeout=10,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/youtube-response.js,script-update-interval=86400,argument="log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}"
+
+[MITM]
+hostname = %APPEND% youtubei.googleapis.com, youtubei-att.googleapis.com, *.googlevideo.com, www.youtube.com, m.youtube.com, music.youtube.com

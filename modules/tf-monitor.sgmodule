@@ -1,0 +1,6 @@
+#!name=TestFlight多链接名额监控
+#!desc=TestFlight 名额监控：按分钟步进检查多个公开 TF 链接，名额重新开放或状态变化时通知；多链接独立去重，不强制唤醒，不自动报名。
+#!category=Echo
+
+[Script]
+tf-monitor = type=cron, cronexp="*/{{{interval_minutes}}} * * * *", script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/tf-monitor.js, script-update-interval=86400, engine=jsc, timeout=55, wake-system=false, argument="schedule=native&interval_minutes={{{interval_minutes}}}&tf_links={{{tf_links}}}"

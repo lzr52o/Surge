@@ -1,0 +1,16 @@
+#!name=PingMe自动助手
+#!desc=自动抓取多个账号凭据并按定时执行签到与视频奖励；运行后输出每个账号的余额、签到与视频结果，到结算时间推送当日汇总。
+#!category=Echo
+
+[Rule]
+DOMAIN-SUFFIX,api.pingmeapp.net,{{{policy}}}
+
+[Script]
+PingMe获取Cookie = type=http-request,pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn),script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/pingme-getcookie.js,argument="capture={{{capture}}}",requires-body=true,max-size=1048576,timeout=15,script-update-interval=86400
+PingMe解锁登录 = type=http-request,pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp),script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/pingme-unlock.js,requires-body=true,max-size=1048576,timeout=20,script-update-interval=86400
+PingMe签到 = type=cron,cronexp="{{{cron_time}}}",script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/pingme-task.js,argument="{{{task_arg}}}",timeout=1000,wake-system=1,script-update-interval=86400
+PingMe夜间汇总 = type=cron,cronexp="{{{settle_time}}}",script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/pingme-task.js,argument="{{{task_arg}}}",timeout=1000,wake-system=1,script-update-interval=86400
+PingMe清空账号 = type=generic,script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/pingme-clean.js,timeout=10,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% api.pingmeapp.net
