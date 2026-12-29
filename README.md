@@ -468,6 +468,46 @@ https://raw.githubusercontent.com/lzr52o/Surge/master/modules/模块文件名.sg
 
 https://raw.githubusercontent.com/lzr52o/Surge/master/modules/Line%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
 
+
+## 🙏 致谢与协议（署名）
+
+本仓库模块来自以下原作者，版权归原作者所有，本库仅作收集整理。各模块的作者同时标注在上方模块表的「作者」列与模块文件内。
+
+| 头像 | 作者 | 上游 | 协议 |
+|---|---|---|---|
+| <img src="https://github.com/ikelee.png?size=64" width="32" height="32" alt="ikelee"> | [可莉🅥](https://github.com/ikelee) | [kelee.one 插件中心](https://kelee.one) | 无公开协议，版权归原作者 |
+| <img src="https://github.com/VirgilClyne.png?size=64" width="32" height="32" alt="VirgilClyne"> | [VirgilClyne](https://github.com/VirgilClyne) | [NSRingo/iRingo](https://github.com/NSRingo/iRingo)；[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)；[Biliverse/Universe](https://github.com/Biliverse/Universe)；[DualSubs/Universal](https://github.com/DualSubs/Universal) | Apache-2.0；GetSomeFries 为 GPL-3.0 |
+| <img src="https://github.com/RuCu6.png?size=64" width="32" height="32" alt="RuCu6"> | [RuCu6](https://github.com/RuCu6) | 历史仓库已不可达 | 未核实 |
+| <img src="https://github.com/ddgksf2013.png?size=64" width="32" height="32" alt="ddgksf2013"> | [ddgksf2013（墨鱼）](https://github.com/ddgksf2013) | [ddgksf2013/Rewrite](https://github.com/ddgksf2013/Rewrite) | 无协议，保留所有权利 |
+| <img src="https://github.com/Keywos.png?size=64" width="32" height="32" alt="Keywos"> | [Keywos](https://github.com/Keywos) | 历史仓库已不可达 | 未核实 |
+| <img src="https://github.com/app2smile.png?size=64" width="32" height="32" alt="app2smile"> | [app2smile](https://github.com/app2smile) | [app2smile/rules](https://github.com/app2smile/rules) | MIT |
+| <img src="https://github.com/ZenmoFeiShi.png?size=64" width="32" height="32" alt="ZenmoFeiShi"> | [ZenmoFeiShi](https://github.com/ZenmoFeiShi) | — | 未核实 |
+| <img src="https://github.com/Sliverkiss.png?size=64" width="32" height="32" alt="Sliverkiss"> | [Sliverkiss](https://github.com/Sliverkiss) | [Sliverkiss/GoodNight](https://github.com/Sliverkiss/GoodNight) | MIT |
+| <img src="https://github.com/githubdulong.png?size=64" width="32" height="32" alt="githubdulong"> | [小白脸](https://github.com/githubdulong) | [githubdulong/Script](https://github.com/githubdulong/Script) | 无协议 |
+| <img src="https://github.com/xream.png?size=64" width="32" height="32" alt="xream"> | [xream](https://github.com/xream) | [xream/scripts](https://github.com/xream/scripts) | GPL-3.0 |
+| <img src="https://github.com/Maasea.png?size=64" width="32" height="32" alt="Maasea"> | [Maasea](https://github.com/Maasea) | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) | Apache-2.0 |
+| <img src="https://github.com/kokoryh.png?size=64" width="32" height="32" alt="kokoryh"> | [kokoryh](https://github.com/kokoryh) | [kokoryh/Script](https://github.com/kokoryh/Script) | 无协议 |
+| <img src="https://github.com/zZPiglet.png?size=64" width="32" height="32" alt="zZPiglet"> | [zZPiglet](https://github.com/zZPiglet) | [zZPiglet/Task](https://github.com/zZPiglet/Task) | GPL-3.0 |
+| <img src="https://github.com/NobyDa.png?size=64" width="32" height="32" alt="NobyDa"> | [NobyDa](https://github.com/NobyDa) | [NobyDa/Script](https://github.com/NobyDa/Script) | GPL-3.0 |
+| <img src="https://github.com/yichahucha.png?size=64" width="32" height="32" alt="yichahucha"> | [yichahucha](https://github.com/yichahucha) | [yichahucha/surge](https://github.com/yichahucha/surge) | GPL-3.0 |
+| <img src="https://github.com/Choler.png?size=64" width="32" height="32" alt="Choler"> | [Choler](https://github.com/Choler) | [Choler/Surge](https://github.com/Choler/Surge) | 无协议 |
+| <img src="https://github.com/Alex0510.png?size=64" width="32" height="32" alt="Alex0510"> | [Alex0510](https://github.com/Alex0510) | — | 未核实 |
+| <img src="https://github.com/chavyleung.png?size=64" width="32" height="32" alt="chavyleung"> | [chavyleung](https://github.com/chavyleung) | [chavyleung/scripts](https://github.com/chavyleung/scripts) | GPL-3.0 |
+| <img src="https://github.com/fmz200.png?size=64" width="32" height="32" alt="fmz200"> | [fmz200](https://github.com/fmz200) | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | GPL-3.0 |
+| <img src="https://github.com/blackmatrix7.png?size=64" width="32" height="32" alt="blackmatrix7"> | [blackmatrix7](https://github.com/blackmatrix7) | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | GPL-2.0 |
+| <img src="https://github.com/chxm1023.png?size=64" width="32" height="32" alt="chxm1023"> | [chxm1023](https://github.com/chxm1023) | [chxm1023/Script_X](https://github.com/chxm1023/Script_X) | 无协议 |
+| <img src="https://github.com/ClydeTime.png?size=64" width="32" height="32" alt="ClydeTime"> | [ClydeTime](https://github.com/ClydeTime) | [ClydeTime/Surge](https://github.com/ClydeTime/Surge) | MIT |
+| <img src="https://github.com/001ProMax.png?size=64" width="32" height="32" alt="001ProMax"> | [001ProMax](https://github.com/001ProMax) | [001ProMax/Surge](https://github.com/001ProMax/Surge) | 无协议 |
+| <img src="https://github.com/zmqcherish.png?size=64" width="32" height="32" alt="zmqcherish"> | [zmqcherish](https://github.com/zmqcherish) | [zmqcherish/proxy-script](https://github.com/zmqcherish/proxy-script) | 无协议 |
+| <img src="https://github.com/WeiGiegie.png?size=64" width="32" height="32" alt="WeiGiegie"> | [WeiGiegie](https://github.com/WeiGiegie) | — | 未核实 |
+| <img src="https://github.com/wf021325.png?size=64" width="32" height="32" alt="wf021325"> | [wf021325](https://github.com/wf021325) | — | 未核实 |
+| <img src="https://github.com/I-am-R-E.png?size=64" width="32" height="32" alt="I-am-R-E"> | [I-am-R-E](https://github.com/I-am-R-E) | — | 未核实 |
+
+- **GPL 强制继承**：GetSomeFries（Fries 系列）、NobyDa、chavyleung、yichahucha、xream、fmz200、zZPiglet 的内容为 GPL-3.0，blackmatrix7 为 GPL-2.0；这些部分按其原协议开源，协议全文见 [LICENSE-GPL-3.0](./LICENSE-GPL-3.0) 与 [LICENSE-GPL-2.0](./LICENSE-GPL-2.0)，转载分发须保留原作者署名并以相同协议发布。
+- Apache-2.0 / MIT 部分保留原版权与协议声明即可转载。
+- 无公开协议的作者（可莉、ddgksf2013、chxm1023、kokoryh 等）权利归原作者，本库仅供个人订阅使用。
+- 尚未核实出处的作者名（wish、kelv1n1n、wuhu_zz、整点猫咪、非正常人类研究中心、佚名、bgcode、Yu9191/@ios151 历史账号等）及模块表中作者为空的 52 个模块，出处核实后补署名；如有侵权请联系删除。
+
 ## 免责声明
 
 本仓库收录的模块均来自网络公开收集整理，仅供学习交流使用，请在下载后 24 小时内删除；请勿用于商业用途。如有侵权或问题，请联系 Telegram 私聊机器人 [@ccccccccoBot](https://t.me/ccccccccoBot)，我们会尽快处理。
