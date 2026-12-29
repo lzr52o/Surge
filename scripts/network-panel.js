@@ -184,29 +184,29 @@ async function subscription() {
   } else {
     // 版2 分段：分段标题 + 缩进，空行分段，无分隔线
     lines.push('▸ 直连 ' + (cn ? flag(cn) + cn.place + (cn.isp ? ' · ' + cn.isp : '') : '查询失败'));
-    if (cn) lines.push('　IP ' + cn.ip);
-    if (v4.primaryAddress) lines.push('　局域网 ' + v4.primaryAddress);
-    if (v4.primaryRouter) lines.push('　路由器 ' + v4.primaryRouter);
-    if (v6.primaryAddress) lines.push('　IPv6 ' + v6.primaryAddress);
+    if (cn) lines.push('IP ' + cn.ip);
+    if (v4.primaryAddress) lines.push('局域网 ' + v4.primaryAddress);
+    if (v4.primaryRouter) lines.push('路由器 ' + v4.primaryRouter);
+    if (v6.primaryAddress) lines.push('IPv6 ' + v6.primaryAddress);
     lines.push('');
     lines.push('▸ 落地 ' + (land ? flag(land) + land.place + (land.isp ? ' · ' + land.isp : '') : '查询失败'));
-    if (land) lines.push('　IP ' + land.ip);
-    if (landV6 && landV6 !== v6.primaryAddress) lines.push('　IPv6 ' + landV6);
-    if (node) lines.push('　节点 ' + node);
-    lines.push('　策略 ' + chain.join(' → '));
+    if (land) lines.push('IP ' + land.ip);
+    if (landV6 && landV6 !== v6.primaryAddress) lines.push('IPv6 ' + landV6);
+    if (node) lines.push('节点 ' + node);
+    lines.push('策略 ' + chain.join(' → '));
     ifaceKeys.forEach(k => {
       const it = ifaces[k];
       lines.push('');
       lines.push('▸ ' + (IFACE_ZH[k] || k));
-      lines.push('　流量 ↑' + fmtFlow(it.out) + ' ↓' + fmtFlow(it.in));
-      lines.push('　速度 ↑' + fmtFlow(it.outCurrentSpeed) + '/s ↓' + fmtFlow(it.inCurrentSpeed) + '/s');
-      lines.push('　最大 ↑' + fmtFlow(it.outMaxSpeed) + '/s ↓' + fmtFlow(it.inMaxSpeed) + '/s');
+      lines.push('流量 ↑' + fmtFlow(it.out) + ' ↓' + fmtFlow(it.in));
+      lines.push('速度 ↑' + fmtFlow(it.outCurrentSpeed) + '/s ↓' + fmtFlow(it.inCurrentSpeed) + '/s');
+      lines.push('最大 ↑' + fmtFlow(it.outMaxSpeed) + '/s ↓' + fmtFlow(it.inMaxSpeed) + '/s');
     });
     if (sub) {
       lines.push('');
       lines.push('▸ ' + subName + '订阅');
-      if (subParts.length) lines.push('　' + subParts.join(' · '));
-      if (sub.fields['到期时间']) lines.push('　到期 ' + sub.fields['到期时间']);
+      if (subParts.length) lines.push('' + subParts.join(' · '));
+      if (sub.fields['到期时间']) lines.push('到期 ' + sub.fields['到期时间']);
     }
     lines.push('');
     lines.push('更新 ' + t);
