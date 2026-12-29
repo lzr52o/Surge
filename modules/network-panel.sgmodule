@@ -1,7 +1,7 @@
 #!name=网络看板
 #!desc=直连/落地/节点/策略/接口流量/订阅信息一卡看全
 #!category=Echo
-#!date=2026-12-29 18:00:52
+#!date=2026-12-29 18:05:00
 #!arguments=POLICY:全球加速,STYLE:2
 #!arguments-desc=POLICY:\n落地查询走的策略组\n\nSTYLE:\n1 精简对齐版 2 分段版
 
@@ -9,4 +9,4 @@
 网络看板 = script-name=网络看板, title="网络看板", content="请刷新", style=info, update-interval=5
 
 [Script]
-网络看板 = type=generic, timeout=15, script-update-interval=60, script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/network-panel.js, argument="POLICY={{{POLICY}}}&STYLE={{{STYLE}}}"
+网络看板 = type=generic, timeout=15, script-update-interval=60, script-path=https://raw.githubusercontent.com/lzr52o/Surge/master/scripts/network-panel-new.js, argument="POLICY={{{POLICY}}}&STYLE={{{STYLE}}}"
