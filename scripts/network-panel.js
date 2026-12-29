@@ -6,7 +6,7 @@ const arg = {};
 try { String($argument || '').split('&').forEach(kv => { const i = kv.indexOf('='); if (i > 0) arg[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); }); } catch (e) {}
 const POLICY = arg.POLICY || '全球加速';
 const STYLE = String(arg.STYLE || '2');
-const ISP_OVERRIDE = arg.ISP || ''; // 手动指定直连运营商（IP段登记与实际宽带不一致时用）
+const ISP_OVERRIDE = (arg.ISP && arg.ISP !== 'auto' ? arg.ISP : ''); // 手动指定直连运营商（IP段登记与实际宽带不一致时用）
 
 let finished = false;
 function done(title, content, icon, color) {
