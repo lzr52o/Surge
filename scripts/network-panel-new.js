@@ -228,7 +228,7 @@ async function subscription() {
     row('更新', t);
   } else {
     // 版2 分段：箭头标题最左，正文缩进与标题文字对齐，中文标签加冒号
-    const kv = (label, value) => lines.push('　' + label + '：' + value);
+    const kv = (label, value) => lines.push(label + '：' + value);
     lines.push('▸ 直连');
     if (cn) {
       kv('直连IP', cn.ip);
@@ -260,8 +260,8 @@ async function subscription() {
     if (sub) {
       lines.push('▸ ' + subName + '订阅');
       const f = sub.fields;
-      if (f['上传流量'] || f['下载流量']) lines.push('　上传：' + (f['上传流量'] || '-') + ' 下载：' + (f['下载流量'] || '-'));
-      if (f['剩余流量'] || f['套餐流量']) lines.push('　剩余：' + (f['剩余流量'] || '-') + ' 套餐：' + (f['套餐流量'] || '-'));
+      if (f['上传流量'] || f['下载流量']) lines.push('上传：' + (f['上传流量'] || '-') + ' 下载：' + (f['下载流量'] || '-'));
+      if (f['剩余流量'] || f['套餐流量']) lines.push('剩余：' + (f['剩余流量'] || '-') + ' 套餐：' + (f['套餐流量'] || '-'));
       if (f['到期时间']) kv('到期', f['到期时间']);
     } else {
       lines.push('▸ 订阅');
