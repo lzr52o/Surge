@@ -13,15 +13,15 @@ function done(title, content, icon, color) {
   if (finished) return; finished = true;
   $done({ title, content, icon: icon || 'wifi', 'icon-color': color || '#5A9AF9' });
 }
-setTimeout(() => done('网络看板', '查询超时，点右上角刷新重试', 'wifi.exclamationmark', '#CB1B45'), 8000);
+setTimeout(() => done('网络看板', '查询超时，点右上角刷新重试', 'wifi.exclamationmark', '#CB1B45'), 12000);
 
-function get(url, policy, raw, ua) {
+function get(url, policy, raw, ua, timeoutSec) {
   return new Promise(resolve => {
     let settled = false;
     const finish = v => { if (!settled) { settled = true; resolve(v); } };
-    setTimeout(() => finish(null), 3500);
+    setTimeout(() => finish(null), (timeoutSec || 3.5) * 1000);
     try {
-      $httpClient.get({ url, policy, timeout: 3.5, headers: { 'User-Agent': ua || 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15' } }, (err, resp, data) => {
+      $httpClient.get({ url, policy, timeout: timeoutSec || 3.5, headers: { 'User-Agent': ua || 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15' } }, (err, resp, data) => {
         if (err || !data || (resp && resp.status >= 400)) return finish(null);
         if (raw) return finish(data);
         try { finish(JSON.parse(data)); } catch (e) { finish(null); }
@@ -116,16 +116,25 @@ async function subscription() {
   const ext = await httpAPI('/v1/external_resources');
   const pg = ext && (ext.defines || []).find(d => d.type === 'policy-group');
   if (!pg || !pg.path) return null;
-  const body = await get(pg.path, 'DIRECT', true, 'Surge/6.1.1');
-  if (!body) return null;
+  let body = await get(pg.path, POLICY, true, 'Surge/6.1.1', 5);
+  if (!body) body = await get(pg.path, 'DIRECT', true, 'Surge/6.1.1', 7);
+  if (!body) {
+    try { const c = $persistentStore.read('network-panel-sub'); if (c) return JSON.parse(c); } catch (e) {}
+    return null;
+  }
   const m = String(body).match(/SubscribeInfo\s*=\s*title=([^,]+),\s*content=([^\n]+)/);
-  if (!m) return null;
+  if (!m) {
+    try { const c = $persistentStore.read('network-panel-sub'); if (c) return JSON.parse(c); } catch (e) {}
+    return null;
+  }
   const fields = {};
   m[2].replace(/\\n/g, '\n').split('\n').forEach(line => {
     const kv = line.split(/[：:]/);
     if (kv.length >= 2) fields[kv[0].trim()] = kv.slice(1).join(':').trim().replace(/,\s*style=.*$/, '');
   });
-  return { title: m[1].trim(), fields };
+  const result = { title: m[1].trim(), fields };
+  try { $persistentStore.write(JSON.stringify(result), 'network-panel-sub'); } catch (e) {}
+  return result;
 }
 
 (async () => {
@@ -174,22 +183,24 @@ async function subscription() {
       row(name + '速度', '↑' + fmtFlow(it.outCurrentSpeed) + '/s ↓' + fmtFlow(it.inCurrentSpeed) + '/s');
       row('最大速度', '↑' + fmtFlow(it.outMaxSpeed) + '/s ↓' + fmtFlow(it.inMaxSpeed) + '/s');
     });
+    lines.push('');
     if (sub) {
-      lines.push('');
       if (subParts.length) row('订阅', subName + ' ' + subParts.join(' · '));
       if (sub.fields['到期时间']) row('到期', sub.fields['到期时间']);
-    }
+    } else row('订阅', '查询失败');
     lines.push('');
     row('更新', t);
   } else {
     // 版2 分段：分段标题 + 缩进，空行分段，无分隔线
-    lines.push('▸ 直连 ' + (cn ? flag(cn) + cn.place + (cn.isp ? ' · ' + cn.isp : '') : '查询失败'));
+    lines.push('直连');
+    lines.push(cn ? flag(cn) + cn.place + (cn.isp ? ' · ' + cn.isp : '') : '查询失败');
     if (cn) lines.push('IP ' + cn.ip);
     if (v4.primaryAddress) lines.push('局域网 ' + v4.primaryAddress);
     if (v4.primaryRouter) lines.push('路由器 ' + v4.primaryRouter);
     if (v6.primaryAddress) lines.push('IPv6 ' + v6.primaryAddress);
     lines.push('');
-    lines.push('▸ 落地 ' + (land ? flag(land) + land.place + (land.isp ? ' · ' + land.isp : '') : '查询失败'));
+    lines.push('落地');
+    lines.push(land ? flag(land) + land.place + (land.isp ? ' · ' + land.isp : '') : '查询失败');
     if (land) lines.push('IP ' + land.ip);
     if (landV6 && landV6 !== v6.primaryAddress) lines.push('IPv6 ' + landV6);
     if (node) lines.push('节点 ' + node);
@@ -197,17 +208,17 @@ async function subscription() {
     ifaceKeys.forEach(k => {
       const it = ifaces[k];
       lines.push('');
-      lines.push('▸ ' + (IFACE_ZH[k] || k));
+      lines.push(IFACE_ZH[k] || k);
       lines.push('流量 ↑' + fmtFlow(it.out) + ' ↓' + fmtFlow(it.in));
       lines.push('速度 ↑' + fmtFlow(it.outCurrentSpeed) + '/s ↓' + fmtFlow(it.inCurrentSpeed) + '/s');
       lines.push('最大 ↑' + fmtFlow(it.outMaxSpeed) + '/s ↓' + fmtFlow(it.inMaxSpeed) + '/s');
     });
+    lines.push('');
     if (sub) {
-      lines.push('');
-      lines.push('▸ ' + subName + '订阅');
-      if (subParts.length) lines.push('' + subParts.join(' · '));
+      lines.push(subName + '订阅');
+      if (subParts.length) lines.push(subParts.join(' · '));
       if (sub.fields['到期时间']) lines.push('到期 ' + sub.fields['到期时间']);
-    }
+    } else lines.push('订阅 查询失败');
     lines.push('');
     lines.push('更新 ' + t);
   }
