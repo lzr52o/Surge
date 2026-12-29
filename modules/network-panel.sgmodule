@@ -1,8 +1,8 @@
 #!name=网络看板
 #!desc=直连/落地/节点/策略/接口流量/订阅信息一卡看全
 #!category=Echo
-#!date=2026-12-29 17:04:00
-#!arguments=POLICY:全球加速,STYLE:2,ISP:中国移动
+#!date=2026-12-29 17:06:00
+#!arguments=POLICY:全球加速,STYLE:2,ISP:
 #!arguments-desc=POLICY:\n落地查询走的策略组\n\nSTYLE:\n1 精简对齐版 2 分段版\n\nISP:\n手动指定直连运营商，留空自动判定
 
 [Panel]
