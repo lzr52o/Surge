@@ -91,6 +91,42 @@ function flag(info) {
   return '';
 }
 
+
+// 节点名缩短显示：去掉 |BGP|流媒体 等后缀，只留地区+编号
+function shortNode(name) { return String(name || '').split('|')[0].trim(); }
+// 显示宽度：中文/全角=2，国旗一对=2，其余=1。面板正文一行约容 38，按 36 留余量
+function dispWidth(str) {
+  let w = 0, ri = 0;
+  for (const ch of String(str)) {
+    const c = ch.codePointAt(0);
+    if (c >= 0x1F1E6 && c <= 0x1F1FF) { ri++; continue; }
+    w += (c >= 0x1100 && (c <= 0x115F || c >= 0x2E80)) ? 2 : 1;
+  }
+  return w + Math.ceil(ri / 2) * 2;
+}
+// 超宽行手动折行，续行带同样缩进，保证折下来的字与上行对齐，不贴最左边
+function wrapLine(line, max) {
+  if (dispWidth(line) <= max) return [line];
+  const indent = line.startsWith('　') ? '　' : '';
+  const out = [];
+  let rest = line;
+  while (dispWidth(rest) > max) {
+    let cut = 0, w = 0, lastBreak = -1;
+    const chars = [...rest];
+    for (let i = 0; i < chars.length; i++) {
+      const cw = dispWidth(chars[i]);
+      if (w + cw > max) break;
+      w += cw; cut = i + 1;
+      if (' ·→/'.includes(chars[i]) && i > 4) lastBreak = i + 1;
+    }
+    if (lastBreak > 4 && dispWidth(chars.slice(0, lastBreak).join('')) >= max - 10) cut = lastBreak;
+    out.push(chars.slice(0, cut).join('').replace(/\s+$/, ''));
+    rest = indent + chars.slice(cut).join('').replace(/^\s+/, '');
+  }
+  out.push(rest);
+  return out;
+}
+
 function fmtFlow(n) {
   if (n == null) return '-';
   const u = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -174,8 +210,8 @@ async function subscription() {
     row('落地', land ? flag(land) + land.ip : '查询失败');
     if (land) row('位置', land.place + (land.isp ? ' · ' + land.isp : ''));
     if (landV6 && landV6 !== v6.primaryAddress) row('IPv6', landV6);
-    if (node) row('节点', node);
-    row('策略', chain.join(' → '));
+    if (node) row('节点', shortNode(node));
+    row('策略', chain.map((c, i) => i === chain.length - 1 ? shortNode(c) : c).join(' → '));
     ifaceKeys.forEach(k => {
       const it = ifaces[k], name = k === 'en0' ? '无线' : (IFACE_ZH[k] || k);
       lines.push('');
@@ -203,7 +239,7 @@ async function subscription() {
     lines.push('　' + (land ? flag(land) + land.place + (land.isp ? ' · ' + land.isp : '') : '查询失败'));
     if (land) lines.push('　IP ' + land.ip);
     if (landV6 && landV6 !== v6.primaryAddress) lines.push('　IPv6 ' + landV6);
-    if (node) lines.push('　节点 ' + node);
+    if (node) lines.push('　节点 ' + shortNode(node));
     lines.push('　策略 ' + chain.slice(0,-1).join(' → '));
     ifaceKeys.forEach(k => {
       const it = ifaces[k];
@@ -223,6 +259,12 @@ async function subscription() {
     lines.push('　更新 ' + t);
   }
 
-  const title = (ssid || '蜂窝数据') + (node ? ' · ' + node : '');
-  done(title, lines.join('\n'), ssid ? 'wifi' : 'antenna.radiowaves.left.and.right');
+  let title = (ssid || '蜂窝数据') + (node ? ' · ' + shortNode(node) : '');
+  if (dispWidth(title) > 32 && node) { // 标题字号大，一行约容 33，超了截 Wi-Fi 名保节点名完整
+    const suffix = ' · ' + shortNode(node);
+    let head = ssid || '蜂窝数据';
+    while (head && dispWidth(head + '…' + suffix) > 32) head = [...head].slice(0, -1).join('');
+    title = head + '…' + suffix;
+  }
+  done(title, lines.flatMap(l => wrapLine(l, 36)).join('\n'), ssid ? 'wifi' : 'antenna.radiowaves.left.and.right');
 })();
