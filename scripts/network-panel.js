@@ -227,36 +227,48 @@ async function subscription() {
     lines.push('');
     row('更新', t);
   } else {
-    // 版2 分段：分段标题 + 缩进，空行分段，无分隔线
+    // 版2 分段：箭头标题最左，正文缩进与标题文字对齐，中文标签加冒号
+    const kv = (label, value) => lines.push('　' + label + '：' + value);
     lines.push('▸ 直连');
-    lines.push('　' + (cn ? flag(cn) + cn.place + (cn.isp ? ' · ' + cn.isp : '') : '查询失败'));
-    if (cn) lines.push('　IP ' + cn.ip);
-    if (v4.primaryAddress) lines.push('　局域网 ' + v4.primaryAddress);
-    if (v4.primaryRouter) lines.push('　路由器 ' + v4.primaryRouter);
-    if (v6.primaryAddress) lines.push('　IPv6 ' + v6.primaryAddress);
+    if (cn) {
+      kv('直连IP', cn.ip);
+      kv('位置', flag(cn) + cn.place);
+      if (cn.isp) kv('运营商', cn.isp);
+    } else kv('直连IP', '查询失败');
+    if (v4.primaryAddress) kv('设备IP', v4.primaryAddress);
+    if (v4.primaryRouter) kv('路由器IP', v4.primaryRouter);
+    if (v6.primaryAddress) kv('IPv6', v6.primaryAddress);
     lines.push('');
     lines.push('▸ 落地');
-    lines.push('　' + (land ? flag(land) + land.place + (land.isp ? ' · ' + land.isp : '') : '查询失败'));
-    if (land) lines.push('　IP ' + land.ip);
-    if (landV6 && landV6 !== v6.primaryAddress) lines.push('　IPv6 ' + landV6);
-    if (node) lines.push('　节点 ' + shortNode(node));
-    lines.push('　策略 ' + chain.slice(0,-1).join(' → '));
+    if (land) {
+      kv('落地IP', land.ip);
+      kv('位置', flag(land) + land.place);
+      if (land.isp) kv('运营商', land.isp);
+    } else kv('落地IP', '查询失败');
+    if (landV6 && landV6 !== v6.primaryAddress) kv('IPv6', landV6);
+    if (node) kv('节点', shortNode(node));
+    kv('策略', chain.slice(0, -1).join(' → '));
     ifaceKeys.forEach(k => {
       const it = ifaces[k];
       lines.push('');
       lines.push('▸ ' + (IFACE_ZH[k] || k));
-      lines.push('　流量 ↑' + fmtFlow(it.out) + ' ↓' + fmtFlow(it.in));
-      lines.push('　速度 ↑' + fmtFlow(it.outCurrentSpeed) + '/s ↓' + fmtFlow(it.inCurrentSpeed) + '/s');
-      lines.push('　最大 ↑' + fmtFlow(it.outMaxSpeed) + '/s ↓' + fmtFlow(it.inMaxSpeed) + '/s');
+      kv('流量', '↑' + fmtFlow(it.out) + ' ↓' + fmtFlow(it.in));
+      kv('速度', '↑' + fmtFlow(it.outCurrentSpeed) + '/s ↓' + fmtFlow(it.inCurrentSpeed) + '/s');
+      kv('最大', '↑' + fmtFlow(it.outMaxSpeed) + '/s ↓' + fmtFlow(it.inMaxSpeed) + '/s');
     });
     lines.push('');
     if (sub) {
       lines.push('▸ ' + subName + '订阅');
-      if (subParts.length) { lines.push('　' + subParts.slice(0,2).join(' · ')); if (subParts.length>2) lines.push('　' + subParts.slice(2).join(' · ')); }
-      if (sub.fields['到期时间']) lines.push('　到期 ' + sub.fields['到期时间']);
-    } else lines.push('　订阅 查询失败');
+      const f = sub.fields;
+      if (f['上传流量'] || f['下载流量']) lines.push('　上传：' + (f['上传流量'] || '-') + ' 下载：' + (f['下载流量'] || '-'));
+      if (f['剩余流量'] || f['套餐流量']) lines.push('　剩余：' + (f['剩余流量'] || '-') + ' 套餐：' + (f['套餐流量'] || '-'));
+      if (f['到期时间']) kv('到期', f['到期时间']);
+    } else {
+      lines.push('▸ 订阅');
+      kv('状态', '查询失败');
+    }
     lines.push('');
-    lines.push('　更新 ' + t);
+    kv('更新', t);
   }
 
   let title = (ssid || '蜂窝数据') + (node ? ' · ' + shortNode(node) : '');
