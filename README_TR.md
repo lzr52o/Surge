@@ -468,6 +468,45 @@ https://raw.githubusercontent.com/lzr52o/Surge/master/modules/模块文件名.sg
 
 https://raw.githubusercontent.com/lzr52o/Surge/master/modules/Line%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
 
+## 🙏 Teşekkürler ve Lisanslar (Atıf)
+
+Bu depodaki modüller aşağıdaki orijinal yazarlardan gelmektedir. Telif hakkı orijinal yazarlara aittir ve bu depo yalnızca bunları toplar ve düzenler. Her modülün yazarı, yukarıdaki modül tablosunun “Yazar” sütununda ve modül dosyasının içinde de belirtilmiştir.
+
+| Avatar | Yazar | Kaynak (Upstream) | Lisans |
+|---|---|---|---|
+| <img src="https://github.com/ikelee.png?size=64" width="32" height="32" alt="ikelee"> | [可莉🅥](https://github.com/ikelee) | [kelee.one Eklenti Merkezi](https://kelee.one) | Herkese açık lisans yok; telif hakkı orijinal yazara aittir |
+| <img src="https://github.com/VirgilClyne.png?size=64" width="32" height="32" alt="VirgilClyne"> | [VirgilClyne](https://github.com/VirgilClyne) | [NSRingo/iRingo](https://github.com/NSRingo/iRingo); [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries); [Biliverse/Universe](https://github.com/Biliverse/Universe); [DualSubs/Universal](https://github.com/DualSubs/Universal) | Apache-2.0; GetSomeFries GPL-3.0’dır |
+| <img src="https://github.com/RuCu6.png?size=64" width="32" height="32" alt="RuCu6"> | [RuCu6](https://github.com/RuCu6) | Geçmiş depo artık erişilebilir değil | Doğrulanmadı |
+| <img src="https://github.com/ddgksf2013.png?size=64" width="32" height="32" alt="ddgksf2013"> | [ddgksf2013（墨鱼）](https://github.com/ddgksf2013) | [ddgksf2013/Rewrite](https://github.com/ddgksf2013/Rewrite) | Lisans yok; tüm hakları saklıdır |
+| <img src="https://github.com/Keywos.png?size=64" width="32" height="32" alt="Keywos"> | [Keywos](https://github.com/Keywos) | Geçmiş depo artık erişilebilir değil | Doğrulanmadı |
+| <img src="https://github.com/app2smile.png?size=64" width="32" height="32" alt="app2smile"> | [app2smile](https://github.com/app2smile) | [app2smile/rules](https://github.com/app2smile/rules) | MIT |
+| <img src="https://github.com/ZenmoFeiShi.png?size=64" width="32" height="32" alt="ZenmoFeiShi"> | [ZenmoFeiShi](https://github.com/ZenmoFeiShi) | — | Doğrulanmadı |
+| <img src="https://github.com/Sliverkiss.png?size=64" width="32" height="32" alt="Sliverkiss"> | [Sliverkiss](https://github.com/Sliverkiss) | [Sliverkiss/GoodNight](https://github.com/Sliverkiss/GoodNight) | MIT |
+| <img src="https://github.com/githubdulong.png?size=64" width="32" height="32" alt="githubdulong"> | [小白脸](https://github.com/githubdulong) | [githubdulong/Script](https://github.com/githubdulong/Script) | Lisans yok |
+| <img src="https://github.com/xream.png?size=64" width="32" height="32" alt="xream"> | [xream](https://github.com/xream) | [xream/scripts](https://github.com/xream/scripts) | GPL-3.0 |
+| <img src="https://github.com/Maasea.png?size=64" width="32" height="32" alt="Maasea"> | [Maasea](https://github.com/Maasea) | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) | Apache-2.0 |
+| <img src="https://github.com/kokoryh.png?size=64" width="32" height="32" alt="kokoryh"> | [kokoryh](https://github.com/kokoryh) | [kokoryh/Script](https://github.com/kokoryh/Script) | Lisans yok |
+| <img src="https://github.com/zZPiglet.png?size=64" width="32" height="32" alt="zZPiglet"> | [zZPiglet](https://github.com/zZPiglet) | [zZPiglet/Task](https://github.com/zZPiglet/Task) | GPL-3.0 |
+| <img src="https://github.com/NobyDa.png?size=64" width="32" height="32" alt="NobyDa"> | [NobyDa](https://github.com/NobyDa) | [NobyDa/Script](https://github.com/NobyDa/Script) | GPL-3.0 |
+| <img src="https://github.com/yichahucha.png?size=64" width="32" height="32" alt="yichahucha"> | [yichahucha](https://github.com/yichahucha) | [yichahucha/surge](https://github.com/yichahucha/surge) | GPL-3.0 |
+| <img src="https://github.com/Choler.png?size=64" width="32" height="32" alt="Choler"> | [Choler](https://github.com/Choler) | [Choler/Surge](https://github.com/Choler/Surge) | Lisans yok |
+| <img src="https://github.com/Alex0510.png?size=64" width="32" height="32" alt="Alex0510"> | [Alex0510](https://github.com/Alex0510) | — | Doğrulanmadı |
+| <img src="https://github.com/chavyleung.png?size=64" width="32" height="32" alt="chavyleung"> | [chavyleung](https://github.com/chavyleung) | [chavyleung/scripts](https://github.com/chavyleung/scripts) | GPL-3.0 |
+| <img src="https://github.com/fmz200.png?size=64" width="32" height="32" alt="fmz200"> | [fmz200](https://github.com/fmz200) | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | GPL-3.0 |
+| <img src="https://github.com/blackmatrix7.png?size=64" width="32" height="32" alt="blackmatrix7"> | [blackmatrix7](https://github.com/blackmatrix7) | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | GPL-2.0 |
+| <img src="https://github.com/chxm1023.png?size=64" width="32" height="32" alt="chxm1023"> | [chxm1023](https://github.com/chxm1023) | [chxm1023/Script_X](https://github.com/chxm1023/Script_X) | Lisans yok |
+| <img src="https://github.com/ClydeTime.png?size=64" width="32" height="32" alt="ClydeTime"> | [ClydeTime](https://github.com/ClydeTime) | [ClydeTime/Surge](https://github.com/ClydeTime/Surge) | MIT |
+| <img src="https://github.com/001ProMax.png?size=64" width="32" height="32" alt="001ProMax"> | [001ProMax](https://github.com/001ProMax) | [001ProMax/Surge](https://github.com/001ProMax/Surge) | Lisans yok |
+| <img src="https://github.com/zmqcherish.png?size=64" width="32" height="32" alt="zmqcherish"> | [zmqcherish](https://github.com/zmqcherish) | [zmqcherish/proxy-script](https://github.com/zmqcherish/proxy-script) | Lisans yok |
+| <img src="https://github.com/WeiGiegie.png?size=64" width="32" height="32" alt="WeiGiegie"> | [WeiGiegie](https://github.com/WeiGiegie) | — | Doğrulanmadı |
+| <img src="https://github.com/wf021325.png?size=64" width="32" height="32" alt="wf021325"> | [wf021325](https://github.com/wf021325) | — | Doğrulanmadı |
+| <img src="https://github.com/I-am-R-E.png?size=64" width="32" height="32" alt="I-am-R-E"> | [I-am-R-E](https://github.com/I-am-R-E) | — | Doğrulanmadı |
+
+- **Zorunlu GPL devralması**: GetSomeFries (Fries serisi), NobyDa, chavyleung, yichahucha, xream, fmz200 ve zZPiglet içeriği GPL-3.0, blackmatrix7 ise GPL-2.0’dır; bu bölümler orijinal lisansları kapsamında açık kaynak olarak sunulmaktadır. Lisansların tam metni için [LICENSE-GPL-3.0](./LICENSE-GPL-3.0) ve [LICENSE-GPL-2.0](./LICENSE-GPL-2.0) dosyalarına bakın. Yeniden yayınlarken veya dağıtırken orijinal yazarların atfını korumalı ve aynı lisansla yayınlamalısınız.
+- Apache-2.0 / MIT bölümleri, orijinal telif hakkı ve lisans bildirimleri korunduğu sürece yeniden yayınlanabilir.
+- Herkese açık lisansı olmayan yazarlar (可莉, ddgksf2013, chxm1023, kokoryh vb.) için haklar orijinal yazarlara aittir ve bu depo yalnızca kişisel abonelik kullanımı içindir.
+- Kaynakları henüz doğrulanmamış yazar adları (wish, kelv1n1n, wuhu_zz, 整点猫咪, 非正常人类研究中心, 佚名, bgcode, geçmiş Yu9191/@ios151 hesabı vb.) ve modül tablosunda yazarı boş olan 52 modül, kaynakları doğrulandıktan sonra atıfla eklenecektir; herhangi bir ihlal varsa lütfen kaldırılması için bizimle iletişime geçin.
+
 ## Sorumluluk Reddi
 
 Bu depodaki modüller internetteki herkese açık kaynaklardan toplanıp düzenlenmiştir ve yalnızca öğrenme ve paylaşım amaçlıdır. Lütfen indirdikten sonra 24 saat içinde silin; ticari amaçla kullanmayın. Herhangi bir ihlal veya sorun varsa lütfen Telegram özel sohbet botu [@ccccccccoBot](https://t.me/ccccccccoBot) ile iletişime geçin, en kısa sürede ilgileneceğiz.

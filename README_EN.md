@@ -468,6 +468,45 @@ For example, Line去广告:
 
 https://raw.githubusercontent.com/lzr52o/Surge/master/modules/Line%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
 
+## 🙏 Acknowledgements & Licenses (Attribution)
+
+The modules in this repository come from the following original authors. Copyright belongs to the original authors, and this repository only collects and organizes them. Each module’s author is also credited in the “Author” column of the module table above and inside the module file.
+
+| Avatar | Author | Upstream | License |
+|---|---|---|---|
+| <img src="https://github.com/ikelee.png?size=64" width="32" height="32" alt="ikelee"> | [可莉🅥](https://github.com/ikelee) | [kelee.one Plugin Center](https://kelee.one) | No public license; copyright belongs to the original author |
+| <img src="https://github.com/VirgilClyne.png?size=64" width="32" height="32" alt="VirgilClyne"> | [VirgilClyne](https://github.com/VirgilClyne) | [NSRingo/iRingo](https://github.com/NSRingo/iRingo); [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries); [Biliverse/Universe](https://github.com/Biliverse/Universe); [DualSubs/Universal](https://github.com/DualSubs/Universal) | Apache-2.0; GetSomeFries is GPL-3.0 |
+| <img src="https://github.com/RuCu6.png?size=64" width="32" height="32" alt="RuCu6"> | [RuCu6](https://github.com/RuCu6) | Historical repository is no longer reachable | Unverified |
+| <img src="https://github.com/ddgksf2013.png?size=64" width="32" height="32" alt="ddgksf2013"> | [ddgksf2013（墨鱼）](https://github.com/ddgksf2013) | [ddgksf2013/Rewrite](https://github.com/ddgksf2013/Rewrite) | No license; all rights reserved |
+| <img src="https://github.com/Keywos.png?size=64" width="32" height="32" alt="Keywos"> | [Keywos](https://github.com/Keywos) | Historical repository is no longer reachable | Unverified |
+| <img src="https://github.com/app2smile.png?size=64" width="32" height="32" alt="app2smile"> | [app2smile](https://github.com/app2smile) | [app2smile/rules](https://github.com/app2smile/rules) | MIT |
+| <img src="https://github.com/ZenmoFeiShi.png?size=64" width="32" height="32" alt="ZenmoFeiShi"> | [ZenmoFeiShi](https://github.com/ZenmoFeiShi) | — | Unverified |
+| <img src="https://github.com/Sliverkiss.png?size=64" width="32" height="32" alt="Sliverkiss"> | [Sliverkiss](https://github.com/Sliverkiss) | [Sliverkiss/GoodNight](https://github.com/Sliverkiss/GoodNight) | MIT |
+| <img src="https://github.com/githubdulong.png?size=64" width="32" height="32" alt="githubdulong"> | [小白脸](https://github.com/githubdulong) | [githubdulong/Script](https://github.com/githubdulong/Script) | No license |
+| <img src="https://github.com/xream.png?size=64" width="32" height="32" alt="xream"> | [xream](https://github.com/xream) | [xream/scripts](https://github.com/xream/scripts) | GPL-3.0 |
+| <img src="https://github.com/Maasea.png?size=64" width="32" height="32" alt="Maasea"> | [Maasea](https://github.com/Maasea) | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) | Apache-2.0 |
+| <img src="https://github.com/kokoryh.png?size=64" width="32" height="32" alt="kokoryh"> | [kokoryh](https://github.com/kokoryh) | [kokoryh/Script](https://github.com/kokoryh/Script) | No license |
+| <img src="https://github.com/zZPiglet.png?size=64" width="32" height="32" alt="zZPiglet"> | [zZPiglet](https://github.com/zZPiglet) | [zZPiglet/Task](https://github.com/zZPiglet/Task) | GPL-3.0 |
+| <img src="https://github.com/NobyDa.png?size=64" width="32" height="32" alt="NobyDa"> | [NobyDa](https://github.com/NobyDa) | [NobyDa/Script](https://github.com/NobyDa/Script) | GPL-3.0 |
+| <img src="https://github.com/yichahucha.png?size=64" width="32" height="32" alt="yichahucha"> | [yichahucha](https://github.com/yichahucha) | [yichahucha/surge](https://github.com/yichahucha/surge) | GPL-3.0 |
+| <img src="https://github.com/Choler.png?size=64" width="32" height="32" alt="Choler"> | [Choler](https://github.com/Choler) | [Choler/Surge](https://github.com/Choler/Surge) | No license |
+| <img src="https://github.com/Alex0510.png?size=64" width="32" height="32" alt="Alex0510"> | [Alex0510](https://github.com/Alex0510) | — | Unverified |
+| <img src="https://github.com/chavyleung.png?size=64" width="32" height="32" alt="chavyleung"> | [chavyleung](https://github.com/chavyleung) | [chavyleung/scripts](https://github.com/chavyleung/scripts) | GPL-3.0 |
+| <img src="https://github.com/fmz200.png?size=64" width="32" height="32" alt="fmz200"> | [fmz200](https://github.com/fmz200) | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | GPL-3.0 |
+| <img src="https://github.com/blackmatrix7.png?size=64" width="32" height="32" alt="blackmatrix7"> | [blackmatrix7](https://github.com/blackmatrix7) | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | GPL-2.0 |
+| <img src="https://github.com/chxm1023.png?size=64" width="32" height="32" alt="chxm1023"> | [chxm1023](https://github.com/chxm1023) | [chxm1023/Script_X](https://github.com/chxm1023/Script_X) | No license |
+| <img src="https://github.com/ClydeTime.png?size=64" width="32" height="32" alt="ClydeTime"> | [ClydeTime](https://github.com/ClydeTime) | [ClydeTime/Surge](https://github.com/ClydeTime/Surge) | MIT |
+| <img src="https://github.com/001ProMax.png?size=64" width="32" height="32" alt="001ProMax"> | [001ProMax](https://github.com/001ProMax) | [001ProMax/Surge](https://github.com/001ProMax/Surge) | No license |
+| <img src="https://github.com/zmqcherish.png?size=64" width="32" height="32" alt="zmqcherish"> | [zmqcherish](https://github.com/zmqcherish) | [zmqcherish/proxy-script](https://github.com/zmqcherish/proxy-script) | No license |
+| <img src="https://github.com/WeiGiegie.png?size=64" width="32" height="32" alt="WeiGiegie"> | [WeiGiegie](https://github.com/WeiGiegie) | — | Unverified |
+| <img src="https://github.com/wf021325.png?size=64" width="32" height="32" alt="wf021325"> | [wf021325](https://github.com/wf021325) | — | Unverified |
+| <img src="https://github.com/I-am-R-E.png?size=64" width="32" height="32" alt="I-am-R-E"> | [I-am-R-E](https://github.com/I-am-R-E) | — | Unverified |
+
+- **Mandatory GPL inheritance**: The content from GetSomeFries (the Fries series), NobyDa, chavyleung, yichahucha, xream, fmz200, and zZPiglet is GPL-3.0, and blackmatrix7 is GPL-2.0; these parts are open-sourced under their original licenses. See [LICENSE-GPL-3.0](./LICENSE-GPL-3.0) and [LICENSE-GPL-2.0](./LICENSE-GPL-2.0) for the full license texts. When reposting or distributing them, you must retain the original authors’ attribution and release them under the same license.
+- The Apache-2.0 / MIT parts may be reposted as long as the original copyright and license notices are retained.
+- For authors without a public license (可莉, ddgksf2013, chxm1023, kokoryh, etc.), the rights belong to the original authors, and this repository is for personal subscription use only.
+- Author names whose sources have not yet been verified (wish, kelv1n1n, wuhu_zz, 整点猫咪, 非正常人类研究中心, 佚名, bgcode, the historical Yu9191/@ios151 account, etc.) and the 52 modules with an empty author in the module table will be credited once their sources are verified; if there is any infringement, please contact us for removal.
+
 ## Disclaimer
 
 The modules in this repository were collected and organized from public sources on the internet, for study and exchange only. Please delete them within 24 hours after downloading; do not use them for commercial purposes. If there is any infringement or issue, please contact us via the Telegram private chat bot [@ccccccccoBot](https://t.me/ccccccccoBot) and we will handle it as soon as possible.

@@ -468,6 +468,45 @@ https://raw.githubusercontent.com/lzr52o/Surge/master/modules/模块文件名.sg
 
 https://raw.githubusercontent.com/lzr52o/Surge/master/modules/Line%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
 
+## 🙏 감사와 라이선스 (출처 표기)
+
+이 저장소의 모듈은 다음 원작자들의 것입니다. 저작권은 원작자에게 있으며, 이 저장소는 수집과 정리만을 합니다. 각 모듈의 저자는 위 모듈 표의 “저자” 열과 모듈 파일 안에도 표기되어 있습니다.
+
+| 아바타 | 저자 | 업스트림 | 라이선스 |
+|---|---|---|---|
+| <img src="https://github.com/ikelee.png?size=64" width="32" height="32" alt="ikelee"> | [可莉🅥](https://github.com/ikelee) | [kelee.one 플러그인 센터](https://kelee.one) | 공개 라이선스 없음, 저작권은 원작자에게 있음 |
+| <img src="https://github.com/VirgilClyne.png?size=64" width="32" height="32" alt="VirgilClyne"> | [VirgilClyne](https://github.com/VirgilClyne) | [NSRingo/iRingo](https://github.com/NSRingo/iRingo)；[VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)；[Biliverse/Universe](https://github.com/Biliverse/Universe)；[DualSubs/Universal](https://github.com/DualSubs/Universal) | Apache-2.0; GetSomeFries는 GPL-3.0 |
+| <img src="https://github.com/RuCu6.png?size=64" width="32" height="32" alt="RuCu6"> | [RuCu6](https://github.com/RuCu6) | 과거 저장소에 더 이상 접근할 수 없음 | 확인되지 않음 |
+| <img src="https://github.com/ddgksf2013.png?size=64" width="32" height="32" alt="ddgksf2013"> | [ddgksf2013（墨鱼）](https://github.com/ddgksf2013) | [ddgksf2013/Rewrite](https://github.com/ddgksf2013/Rewrite) | 라이선스 없음, 모든 권리 보유 |
+| <img src="https://github.com/Keywos.png?size=64" width="32" height="32" alt="Keywos"> | [Keywos](https://github.com/Keywos) | 과거 저장소에 더 이상 접근할 수 없음 | 확인되지 않음 |
+| <img src="https://github.com/app2smile.png?size=64" width="32" height="32" alt="app2smile"> | [app2smile](https://github.com/app2smile) | [app2smile/rules](https://github.com/app2smile/rules) | MIT |
+| <img src="https://github.com/ZenmoFeiShi.png?size=64" width="32" height="32" alt="ZenmoFeiShi"> | [ZenmoFeiShi](https://github.com/ZenmoFeiShi) | — | 확인되지 않음 |
+| <img src="https://github.com/Sliverkiss.png?size=64" width="32" height="32" alt="Sliverkiss"> | [Sliverkiss](https://github.com/Sliverkiss) | [Sliverkiss/GoodNight](https://github.com/Sliverkiss/GoodNight) | MIT |
+| <img src="https://github.com/githubdulong.png?size=64" width="32" height="32" alt="githubdulong"> | [小白脸](https://github.com/githubdulong) | [githubdulong/Script](https://github.com/githubdulong/Script) | 라이선스 없음 |
+| <img src="https://github.com/xream.png?size=64" width="32" height="32" alt="xream"> | [xream](https://github.com/xream) | [xream/scripts](https://github.com/xream/scripts) | GPL-3.0 |
+| <img src="https://github.com/Maasea.png?size=64" width="32" height="32" alt="Maasea"> | [Maasea](https://github.com/Maasea) | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) | Apache-2.0 |
+| <img src="https://github.com/kokoryh.png?size=64" width="32" height="32" alt="kokoryh"> | [kokoryh](https://github.com/kokoryh) | [kokoryh/Script](https://github.com/kokoryh/Script) | 라이선스 없음 |
+| <img src="https://github.com/zZPiglet.png?size=64" width="32" height="32" alt="zZPiglet"> | [zZPiglet](https://github.com/zZPiglet) | [zZPiglet/Task](https://github.com/zZPiglet/Task) | GPL-3.0 |
+| <img src="https://github.com/NobyDa.png?size=64" width="32" height="32" alt="NobyDa"> | [NobyDa](https://github.com/NobyDa) | [NobyDa/Script](https://github.com/NobyDa/Script) | GPL-3.0 |
+| <img src="https://github.com/yichahucha.png?size=64" width="32" height="32" alt="yichahucha"> | [yichahucha](https://github.com/yichahucha) | [yichahucha/surge](https://github.com/yichahucha/surge) | GPL-3.0 |
+| <img src="https://github.com/Choler.png?size=64" width="32" height="32" alt="Choler"> | [Choler](https://github.com/Choler) | [Choler/Surge](https://github.com/Choler/Surge) | 라이선스 없음 |
+| <img src="https://github.com/Alex0510.png?size=64" width="32" height="32" alt="Alex0510"> | [Alex0510](https://github.com/Alex0510) | — | 확인되지 않음 |
+| <img src="https://github.com/chavyleung.png?size=64" width="32" height="32" alt="chavyleung"> | [chavyleung](https://github.com/chavyleung) | [chavyleung/scripts](https://github.com/chavyleung/scripts) | GPL-3.0 |
+| <img src="https://github.com/fmz200.png?size=64" width="32" height="32" alt="fmz200"> | [fmz200](https://github.com/fmz200) | [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) | GPL-3.0 |
+| <img src="https://github.com/blackmatrix7.png?size=64" width="32" height="32" alt="blackmatrix7"> | [blackmatrix7](https://github.com/blackmatrix7) | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | GPL-2.0 |
+| <img src="https://github.com/chxm1023.png?size=64" width="32" height="32" alt="chxm1023"> | [chxm1023](https://github.com/chxm1023) | [chxm1023/Script_X](https://github.com/chxm1023/Script_X) | 라이선스 없음 |
+| <img src="https://github.com/ClydeTime.png?size=64" width="32" height="32" alt="ClydeTime"> | [ClydeTime](https://github.com/ClydeTime) | [ClydeTime/Surge](https://github.com/ClydeTime/Surge) | MIT |
+| <img src="https://github.com/001ProMax.png?size=64" width="32" height="32" alt="001ProMax"> | [001ProMax](https://github.com/001ProMax) | [001ProMax/Surge](https://github.com/001ProMax/Surge) | 라이선스 없음 |
+| <img src="https://github.com/zmqcherish.png?size=64" width="32" height="32" alt="zmqcherish"> | [zmqcherish](https://github.com/zmqcherish) | [zmqcherish/proxy-script](https://github.com/zmqcherish/proxy-script) | 라이선스 없음 |
+| <img src="https://github.com/WeiGiegie.png?size=64" width="32" height="32" alt="WeiGiegie"> | [WeiGiegie](https://github.com/WeiGiegie) | — | 확인되지 않음 |
+| <img src="https://github.com/wf021325.png?size=64" width="32" height="32" alt="wf021325"> | [wf021325](https://github.com/wf021325) | — | 확인되지 않음 |
+| <img src="https://github.com/I-am-R-E.png?size=64" width="32" height="32" alt="I-am-R-E"> | [I-am-R-E](https://github.com/I-am-R-E) | — | 확인되지 않음 |
+
+- **GPL 강제 승계**: GetSomeFries(Fries 시리즈), NobyDa, chavyleung, yichahucha, xream, fmz200, zZPiglet의 콘텐츠는 GPL-3.0이고, blackmatrix7은 GPL-2.0입니다. 이 부분들은 원래 라이선스에 따라 오픈소스로 공개됩니다. 라이선스 전문은 [LICENSE-GPL-3.0](./LICENSE-GPL-3.0)과 [LICENSE-GPL-2.0](./LICENSE-GPL-2.0)을 참조하세요. 전재하거나 배포할 때는 원작자 출처 표기를 유지하고 동일한 라이선스로 공개해야 합니다.
+- Apache-2.0 / MIT 부분은 원래 저작권 및 라이선스 고지를 유지하면 전재할 수 있습니다.
+- 공개 라이선스가 없는 저자(可莉, ddgksf2013, chxm1023, kokoryh 등)의 권리는 원작자에게 있으며, 이 저장소는 개인 구독 용도로만 사용됩니다.
+- 출처가 아직 확인되지 않은 저자 이름(wish, kelv1n1n, wuhu_zz, 整点猫咪, 非正常人类研究中心, 佚名, bgcode, Yu9191/@ios151 과거 계정 등)과 모듈 표에서 저자가 비어 있는 52개 모듈은 출처가 확인된 후 출처 표기를 추가하겠습니다. 침해가 있으면 삭제를 위해 연락해 주세요.
+
 ## 면책 조항
 
 이 저장소에 수록된 모듈은 인터넷의 공개 자료에서 수집하고 정리한 것으로, 학습과 교류 용도로만 사용하세요. 다운로드 후 24시간 이내에 삭제하세요. 상업적 목적으로 사용하지 마세요. 침해나 문제가 있는 경우 Telegram 개인 채팅 봇 [@ccccccccoBot](https://t.me/ccccccccoBot)으로 연락해 주시면 최대한 빨리 처리하겠습니다.
