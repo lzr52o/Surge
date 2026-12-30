@@ -1,11 +1,11 @@
 #!name=红果去广告
 #!desc=红果短剧去广告
 #!category=Echo
-#!date=2026-12-28 15:13:00
+#!date=2026-12-30 19:45:00
 
 [Rule]
 # 穿山甲广告 SDK（播放插播/开屏共用入口）
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-DROP
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,DIRECT
 DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT-DROP
 # 字节广告接口（含 -lf 变体）
 DOMAIN,ads3-normal.zijieapi.com,REJECT-DROP
