@@ -1,7 +1,7 @@
 #!name=软件去广告合集
 #!desc=常用软件去广告合集
 #!category=Echo
-#!date=2026-12-30 19:45:00
+#!date=2027-01-01 02:10:00
 #!tag = 广告拦截模块
 #!arguments=百度贴吧_per_filter_video_thread:"true",IT之家_removePinnedArticles:false,IT之家_removeAllBanners:false,Spotify_tab:false,Spotify_useractivity:true,网易云音乐_MY:false,网易云音乐_DT:false,网易云音乐_FX:false,网易云音乐_PRGG:false,网易云音乐_PRRK:false,网易云音乐_PRDRD:false,网易云音乐_PRSCVPT:false,网易云音乐_PRST:false,网易云音乐_PRRR:false,网易云音乐_HMPR:false,网易云音乐_PRMST:false,网易云音乐_PRCN:false
 #!arguments-desc=百度贴吧_per_filter_video_thread: 拦截推荐页面视频帖\n此项决定是否拦截首页推荐标签下的视频帖\n可选值: true, false\n\nIT之家_removePinnedArticles: 移除置顶文章\n启用后将移除置顶文章\n可选值: false, true\n\nIT之家_removeAllBanners: 移除全部横幅\n启用后将移除全部横幅\n可选值: false, true\n\nSpotify_tab: 移除底栏创建按钮\n此开关控制是否移除底栏创建按钮\n可选值: false, true\n\nSpotify_useractivity: 启用Apple设备接力\n此开关控制是否使用Apple设备接力\n可选值: true, false\n\n网易云音乐_MY: [隐藏底栏]漫游标签\n可选值: false, true\n\n网易云音乐_DT: [隐藏底部]笔记标签\n可选值: false, true\n\n网易云音乐_FX: [隐藏底部]发现标签\n可选值: false, true\n\n网易云音乐_PRGG: [隐藏首页]问候语\n可选值: false, true\n\n网易云音乐_PRRK: [隐藏首页]排行榜\n可选值: false, true\n\n网易云音乐_PRDRD: [隐藏首页]每日推荐\n可选值: false, true\n\n网易云音乐_PRSCVPT: [隐藏首页]推荐歌单\n可选值: false, true\n\n网易云音乐_PRST: [隐藏首页]最近常听\n可选值: false, true\n\n网易云音乐_PRRR: [隐藏首页]雷达歌单\n可选值: false, true\n\n网易云音乐_HMPR: [隐藏首页]音乐合伙人\n可选值: false, true\n\n网易云音乐_PRMST: [隐藏首页]推荐专属歌单\n可选值: false, true\n\n网易云音乐_PRCN: [隐藏首页]你的专属歌单\n可选值: false, true
@@ -2961,8 +2961,7 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotHashtag\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotword\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # 可莉广告过滤器
-(?i)^https?:\/\/api-access\.pangolin-sdk-toutiao(?:[0-9]+|-b)?\.com\/api\/ad\/union\/sdk\/(?:stats|device_score) data-type=text data="{\"code\":\"20000\",\"score\":\"0\"}" status-code=200 header="Content-Type:application/json"
-(?i)^https?:\/\/api-access\.pangolin-sdk-toutiao[0-9]*\.com\/api\/ad\/union\/sdk data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?:\/\/api-access\.pangolin-sdk-toutiao[0-9]*\.com\/api\/ad\/union\/sdk\/(?!stats|device_score) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html data-type=text data="" status-code=404
 (?i)^http:\/\/mercury-gateway\.ixiaochuan\.cn\/mercury\/v1\/ad\/ data-type=text data="" status-code=404
 (?i)^https?:\/\/api\.m\.mi\.com\/v\d\/app\/start data-type=text data="" status-code=200
